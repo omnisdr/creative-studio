@@ -1,0 +1,48 @@
+{
+  "name": "creative-studio",
+  "owner": {
+    "name": "omnisdr",
+    "url": "https://github.com/omnisdr"
+  },
+  "description": "Creative Studio for business owners, and the optional Pitch Studio add-on for people who sell websites.",
+  "plugins": [
+    {
+      "name": "creative-studio",
+      "source": "./",
+      "description": "Make product photos, ads, videos, websites and brand kits by describing what you want. Shows the price and asks before it spends anything.",
+      "version": "3.0.0",
+      "author": {
+        "name": "omnisdr",
+        "url": "https://github.com/omnisdr"
+      },
+      "repository": "https://github.com/omnisdr/creative-studio",
+      "license": "MIT",
+      "category": "design",
+      "skills": [
+        "./skills/creative-studio",
+        "./skills/nano-banana-3",
+        "./skills/nano-banana-diagrams"
+      ]
+    },
+    {
+      "name": "pitch-studio",
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./pitch-studio"
+      ],
+      "description": "Add-on for agencies: build a demo website for a prospect, with a phone receptionist they can call, and the pitch to go with it.",
+      "version": "3.0.0",
+      "author": {
+        "name": "omnisdr",
+        "url": "https://github.com/omnisdr"
+      },
+      "repository": "https://github.com/omnisdr/creative-studio",
+      "license": "MIT",
+      "category": "sales",
+      "dependencies": [
+        "creative-studio"
+      ]
+    }
+  ]
+}

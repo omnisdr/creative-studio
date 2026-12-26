@@ -1,0 +1,22 @@
+{
+  "_": "Copy to ~/.creative-studio/video-providers/replicate.json and check each line against your provider's own documentation. In submit.body, {prompt} {seconds} {size} {shape} {first} {last} {refs} {clip} {model} are filled in; a line whose value is missing is left out. Your key goes only to the address in submit.url and to the names in hosts.",
+  "name": "Replicate",
+  "keyEnv": "REPLICATE_API_TOKEN",
+  "auth": "Bearer {key}",
+  "model": "owner/model-name",
+  "seconds": [3, 10],
+  "sizes": ["720p", "1080p"],
+  "usdPerSecond": { "720p": null, "1080p": null },
+  "submit": {
+    "url": "https://api.replicate.com/v1/models/{model}/predictions",
+    "body": { "input": { "prompt": "{prompt}", "duration": "{seconds}", "resolution": "{size}", "aspect_ratio": "{shape}", "image": "{first}" } }
+  },
+  "hosts": [],
+  "poll": { "url": "{urls.get}" },
+  "status": "status",
+  "done": ["succeeded"],
+  "failed": ["failed", "canceled"],
+  "failedIsFree": false,
+  "output": "output",
+  "error": "error"
+}

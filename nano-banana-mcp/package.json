@@ -1,0 +1,28 @@
+{
+  "name": "nano-banana-mcp",
+  "version": "3.0.0",
+  "description": "Creative Studio's image, voice, music, video and transcript tools as a local MCP server, with a price check and an approval before anything is spent",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test-offline.js && node test-handshake.js",
+    "test:offline": "node test-offline.js",
+    "test:handshake": "node test-handshake.js",
+    "test:live": "node test-live.js",
+    "test:live-features": "node test-live-features.js",
+    "build": "node build.mjs",
+    "build:check": "node build.mjs --check",
+    "pretest": "node build.mjs --check"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

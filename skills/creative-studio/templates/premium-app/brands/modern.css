@@ -1,0 +1,73 @@
+/* modern: cool grey, electric blue accent. A business palette from the omni demo kit (scripts/omni-brief.mjs PALETTES),
+ * mapped onto the token contract. Values only; names come from ../tokens.css. Preview:
+ *   components.html?brand=modern&public=1   (add &theme=dark)
+ * Every pair tests/validate-skill.mjs checks was solved, not eyeballed: the accent fill is nudged until its text
+ * holds 4.5:1 (on it and on hover), muted/faint text and --accent-ink hold 4.5:1 on every ground, controls 3:1.
+ * The brand display face is for page and card titles only; UI and figures stay in Geist. Status never follows the brand.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&display=swap");
+
+:root {
+	--bg: #f2f3f5;
+	--bg-2: #eaecef;
+	--bg-glass: rgba(242, 243, 245, 0.85);
+	--surface: #ffffff;
+	--surface-glass: rgba(255, 255, 255, 0.72);
+	--surface-raised: #ffffff;
+	--surface-sunken: #eceef0;
+	--sunk: rgba(17, 19, 22, 0.035);
+	--surface-inverse: #14181f;
+	--text: #111316;
+	--text-muted: #5f6670;
+	--text-faint: #626973;
+	--text-inverse: #f2f3f5;
+	--text-on-accent: #ffffff;
+	--accent: #3b67f5;
+	--accent-hover: #3359d3;
+	--accent-ink: #2846a6;
+	--accent-soft: rgba(40, 70, 166, 0.09);
+	--border: rgba(17, 19, 22, 0.08);
+	--border-2: rgba(17, 19, 22, 0.14);
+	--border-control: #86878a;
+	--focus-ring: #2846a6;
+	--chart-1: #2846a6;
+	--chart-2: #3b67f5;
+	--chart-3: #232a35;
+	--chart-4: #a0b4f5;
+	--chart-5: #5f6670;
+	--glow: color-mix(in oklab, #3b67f5 26%, transparent);
+	--font-ui: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+:root[data-theme="dark"] {
+	--bg: #0b0d11;
+	--bg-2: #0e1015;
+	--bg-glass: rgba(11, 13, 17, 0.85);
+	--surface: #12151b;
+	--surface-glass: rgba(18, 21, 27, 0.62);
+	--surface-raised: #1b1f26;
+	--surface-sunken: #0f1217;
+	--sunk: rgba(242, 243, 245, 0.03);
+	--surface-inverse: #f2f3f5;
+	--text: #f2f3f5;
+	--text-muted: #afb1b5;
+	--text-faint: #7d8085;
+	--text-inverse: #111316;
+	--accent-ink: #819fff;
+	--accent-soft: rgba(129, 159, 255, 0.1);
+	--border: rgba(242, 243, 245, 0.07);
+	--border-2: rgba(242, 243, 245, 0.13);
+	--border-control: #64676c;
+	--focus-ring: #819fff;
+	--chart-1: #819fff;
+	--chart-3: #a4a6aa;
+	--chart-4: #28408a;
+	--chart-5: #afb1b5;
+	--glow: color-mix(in oklab, #3b67f5 14%, transparent);
+}
+
+/* The display face sets page titles only; card titles, figures and every control stay in Geist. */
+h2, h3, .chart .ring-label { font-family: var(--font-ui); }
+h1 { font-weight: var(--weight-medium); letter-spacing: -0.01em; }
+.page-head h1 { font-size: calc(var(--text-2xl) + 6px); }

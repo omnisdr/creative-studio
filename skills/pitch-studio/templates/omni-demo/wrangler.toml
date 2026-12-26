@@ -1,0 +1,38 @@
+# Written by omni-demo-scaffold.mjs from business.json. Deploy through your own deploy lane, not by hand.
+name = "{{worker}}"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [{ pattern = "{{host}}", custom_domain = true }]
+
+[ai]
+binding = "AI"
+
+# Spend meter: paid endpoints stop at BUDGET_USD and the page falls back to free browser voice + rules.
+# A signed deploy approval may override it (wrangler deploy --var BUDGET_USD:<n>).
+[vars]
+BUDGET_USD = "{{budgetUsd}}"
+
+[[durable_objects.bindings]]
+name = "METER"
+class_name = "Meter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Meter"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# Per-IP limit on /api/* (Wrangler 4.36+). namespace_id is any number unique to this account.
+# https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "{{limiterId}}"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60

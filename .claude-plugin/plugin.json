@@ -1,0 +1,79 @@
+{
+  "name": "creative-studio",
+  "displayName": "Creative Studio",
+  "version": "3.0.0",
+  "description": "Make product photos, ads, videos, websites and brand kits by describing what you want. Shows the price and asks before it spends anything.",
+  "author": {
+    "name": "omnisdr",
+    "url": "https://github.com/omnisdr"
+  },
+  "homepage": "https://github.com/omnisdr/creative-studio",
+  "repository": "https://github.com/omnisdr/creative-studio",
+  "license": "MIT",
+  "keywords": [
+    "product-photos",
+    "ads",
+    "video",
+    "websites",
+    "brand-kit",
+    "image-generation",
+    "video-generation",
+    "nano-banana",
+    "gemini",
+    "mcp"
+  ],
+  "documentationUrl": "https://github.com/omnisdr/creative-studio#readme",
+  "supportUrl": "https://github.com/omnisdr/creative-studio/issues",
+  "network": {
+    "hosts": [
+      "generativelanguage.googleapis.com",
+      "api.higgsfield.ai",
+      "queue.fal.run",
+      "api.fal.ai",
+      "api.groq.com",
+      "api.openai.com",
+      "api.elevenlabs.io"
+    ]
+  },
+  "mcpServers": {
+    "nano-banana": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/skills/creative-studio/mcp/server.mjs"
+      ],
+      "env": {
+        "GEMINI_API_KEY": "${user_config.gemini_api_key}",
+        "NANO_BANANA_JOB_CAP_USD": "${user_config.job_limit_usd}",
+        "HF_KEY": "${user_config.higgsfield_key}",
+        "FAL_KEY": "${user_config.fal_key}"
+      }
+    }
+  },
+  "userConfig": {
+    "gemini_api_key": {
+      "type": "string",
+      "title": "Google Gemini key",
+      "description": "Makes images, voice, music, video and transcripts. Get one at aistudio.google.com/apikey. Leave empty to work with your own photos and video only.",
+      "sensitive": true
+    },
+    "job_limit_usd": {
+      "type": "number",
+      "title": "Spending limit per job, in dollars (optional)",
+      "description": "Creative Studio works up to this amount on each job without asking, and never past it. Leave empty to be asked every time.",
+      "min": 0,
+      "max": 1000
+    },
+    "higgsfield_key": {
+      "type": "string",
+      "title": "Higgsfield key (optional)",
+      "description": "For video from Kling, Seedance, Veo and others. Write it as id:secret, from platform.higgsfield.ai.",
+      "sensitive": true
+    },
+    "fal_key": {
+      "type": "string",
+      "title": "fal key (optional)",
+      "description": "For video from many models through fal.ai.",
+      "sensitive": true
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "_note": "Fictional example. Copy to creative/<slug>/business.json and replace every value with the target's real, checked facts. Never ship this file's values.",
+  "slug": "linden-lane",
+  "name": "Linden Lane Studio",
+  "short": "Linden Lane",
+  "initial": "L",
+  "owner": "Sam",
+  "agency": "Your agency",
+  "callButtons": true,
+  "host": "linden-lane.example.com",
+  "worker": "linden-lane-preview",
+  "headline": "Hair, brows and skin, <em>in one calm room.</em>",
+  "tagline": "Linden Lane Studio in Springfield. Book a chair in a minute.",
+  "description": "Linden Lane Studio, a hair, brow and skin studio in Springfield. Book online in a minute.",
+  "ogDescription": "Hair, brows and skin in one calm room. Book online in a minute.",
+  "say": { "Linden": "Linden" },
+  "keyterms": "Linden Lane",
+  "address": {
+    "line1": "100 Example Street",
+    "line2": "Springfield, ST 00000",
+    "spoken": "100 Example Street in Springfield",
+    "mapQuery": "100 Example Street, Springfield"
+  },
+  "phone": "(555) 010-0100",
+  "phoneE164": "+15550100100",
+  "hours": {
+    "open": 9,
+    "close": 18,
+    "closedDays": [1],
+    "label": ["Tuesday to Sunday, 9am to 6pm", "Monday closed"],
+    "spoken": "nine to six, Tuesday through Sunday, and closed on Mondays"
+  },
+  "parking": "Free lot behind the building.",
+  "walkIns": "Walk-ins are welcome when a chair is free, but booking guarantees your time.",
+  "facts": ["Parking is in the free lot behind the building."],
+  "social": [
+    { "label": "Instagram", "url": "https://www.instagram.com/" }
+  ],
+  "resourceNoun": "chair",
+  "resources": [
+    { "id": "H1", "name": "Chair 1", "type": "hair", "staff": "Sam" },
+    { "id": "H2", "name": "Chair 2", "type": "hair", "staff": "Alex" },
+    { "id": "S1", "name": "Skin room", "type": "skin", "staff": "Jordan" }
+  ],
+  "categories": {
+    "hair": { "label": "Hair", "blurb": "Cut, colour, blowout", "uses": "hair" },
+    "brow": { "label": "Brows", "blurb": "Shape and tint", "uses": "skin" },
+    "skin": { "label": "Skin", "blurb": "Facials and waxing", "uses": "skin" }
+  },
+  "services": [
+    { "id": "cut", "cat": "hair", "name": "Cut and style", "mins": 60, "price": 60, "kw": ["haircut", "cut", "trim"] },
+    { "id": "color", "cat": "hair", "name": "Root colour", "mins": 120, "price": 90, "kw": ["color", "colour", "root", "dye"] },
+    { "id": "blowout", "cat": "hair", "name": "Blowout", "mins": 45, "price": 40, "kw": ["blowout", "blow out", "blow dry"] },
+    { "id": "brow", "cat": "brow", "name": "Brow shape", "mins": 30, "price": 20, "kw": ["brow", "brows", "eyebrow"] },
+    { "id": "facial", "cat": "skin", "name": "Signature facial", "mins": 60, "price": 80, "kw": ["facial", "skin"] }
+  ],
+  "extras": [
+    { "id": "tea", "tab": "Tea bar", "name": "Loose leaf tea", "blurb": "Poured while you wait.", "price": 5, "kw": ["tea", "drink", "drinks"], "spoken": "Yes, we pour loose leaf tea for five dollars while you wait." }
+  ],
+  "menuNote": "Sample menu. Prices are starting prices and vary by length and stylist.",
+  "sampleClients": ["Ana R.", "Mia T.", "Jordan K.", "Priya G.", "Nadia H.", "Sam W.", "Lucia M.", "Tara B."],
+  "images": {
+    "hero": "img/hero.jpg",
+    "heroAlt": "The studio floor in morning light",
+    "heroMobile": "img/hero-mobile.jpg",
+    "logo": "img/logo.png",
+    "og": "img/og.jpg",
+    "ogAlt": "The studio floor in morning light"
+  },
+  "gallery": [],
+  "about": null,
+  "team": [],
+  "brand": {
+    "ink": "#14110f",
+    "ink2": "#2f2824",
+    "sand": "#f5f1ea",
+    "paper": "#fffdf9",
+    "line": "#e2d9c9",
+    "muted": "#6a5f57",
+    "accent": "#c29a4b",
+    "accentLight": "#e7c982",
+    "accentDark": "#86601d",
+    "deep": "#1d2621",
+    "deep2": "#2c3a33",
+    "display": "Cormorant Garamond",
+    "fontsHref": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Geist:wght@400;500;600&display=swap"
+  }
+}

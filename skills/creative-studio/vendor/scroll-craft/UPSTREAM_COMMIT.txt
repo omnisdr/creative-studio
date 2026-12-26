@@ -1,0 +1,8 @@
+75d81f74e83692add18cd7a8a8e078b8a887a579
+
+Local patches (creative-studio):
+- scripts/shoot.mjs: the contrast pass now removes only its own hide rule. Upstream removed the last <style> in
+  document order, so a page with a <style> inside <body> kept every [data-sc-cue] hidden in all later frames
+  (found 2026-12-09 building workflow 04 with 03's hero-snippet; screenshots blank, engine state correct).
+- scripts/kie.mjs: `still` and `shot` refuse to run. They called a paid service with no estimate, approval or record
+  (found 2026-12-25). `probe`, which only reads a balance, still works.

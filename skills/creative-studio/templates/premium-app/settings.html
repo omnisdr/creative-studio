@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Premium app kit</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="app.css">
+<!-- boot.js sets theme/chrome/density/sidebar before paint and loads ?brand=<name> from brands/ -->
+<script src="boot.js"></script>
+</head>
+<body class="aurora">
+<script src="icons.js"></script>
+<a class="sr-only" href="#content">Skip to content</a>
+<div class="shell">
+	<!-- @shell:side -->
+	<aside class="side" aria-label="Main">
+		<a class="brand" href="components.html">
+			<span class="brand-mark"><svg class="i"><use href="#i-spark"/></svg></span>
+			<span class="brand-name">Relay <small>Sales workspace</small></span>
+		</a>
+		<nav class="nav-group nav-primary" aria-label="Primary">
+			<span class="nav-label">Workspace</span>
+			<a class="nav-link" href="components.html" data-page="overview" title="Overview"><svg class="i"><use href="#i-grid"/></svg><span class="nav-text">Overview</span></a>
+			<a class="nav-link" href="inbox.html" data-page="inbox" title="Inbox"><svg class="i"><use href="#i-inbox"/></svg><span class="nav-text">Inbox</span></a>
+			<a class="nav-link" href="pipeline.html" data-page="pipeline" title="Pipeline"><svg class="i"><use href="#i-columns"/></svg><span class="nav-text">Pipeline</span></a>
+			<a class="nav-link" href="calendar.html" data-page="calendar" title="Calendar"><svg class="i"><use href="#i-calendar"/></svg><span class="nav-text">Calendar</span></a>
+			<a class="nav-link" href="profile.html" data-page="profile" title="Profile"><svg class="i"><use href="#i-user"/></svg><span class="nav-text">Profile</span></a>
+		</nav>
+		<nav class="nav-group" aria-label="Insights">
+			<span class="nav-label">Insights</span>
+			<details class="nav-sub">
+				<summary title="Reports"><svg class="i"><use href="#i-chart"/></svg><span class="nav-text">Reports</span><svg class="i-sm chev"><use href="#i-chev-r"/></svg></summary>
+				<div class="nav-sub-list">
+					<a class="nav-link" href="components.html#pipeline">Pipeline</a>
+					<a class="nav-link" href="components.html#channels">Channels</a>
+					<a class="nav-link" href="components.html#agents">Agent activity</a>
+				</div>
+			</details>
+			<a class="nav-link" href="#" title="Campaigns"><svg class="i"><use href="#i-target"/></svg><span class="nav-text">Campaigns</span></a>
+			<a class="nav-link" href="#" title="Automations"><svg class="i"><use href="#i-bolt"/></svg><span class="nav-text">Automations</span></a>
+		</nav>
+		<nav class="nav-group" aria-label="Account">
+			<span class="nav-label">Account</span>
+			<a class="nav-link" href="settings.html" data-page="settings" title="Settings" aria-current="page"><svg class="i"><use href="#i-gear"/></svg><span class="nav-text">Settings</span></a>
+		</nav>
+		<div class="side-foot">
+			<div class="user-card">
+				<span class="avatar" data-presence="on">DK</span>
+				<span class="who"><b>Dana Kim</b><small>dana@example.com</small></span>
+			</div>
+		</div>
+	</aside>
+	<!-- /@shell:side -->
+
+	<div class="main">
+		<!-- @shell:top -->
+		<header class="topbar">
+			<button class="icon-btn rail-toggle" type="button" data-action="toggle-sidebar" aria-label="Collapse sidebar" title="Collapse sidebar"><svg class="i"><use href="#i-panel"/></svg></button>
+			<button class="search" type="button" commandfor="cmd" command="show-modal" aria-label="Search (Ctrl+K)">
+				<svg class="i"><use href="#i-search"/></svg><span class="label grow">Search leads, threads, pages</span><span class="kbd hide-sm">Ctrl K</span>
+			</button>
+			<nav class="top-links" aria-label="Shortcuts"><a href="components.html#leads">Leads</a><a href="#">Reports</a><a href="#">Help</a></nav>
+			<span class="grow"></span>
+			<button class="icon-btn" type="button" data-action="toggle-theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="i"><use href="#i-moon"/></svg></button>
+			<button class="icon-btn" type="button" popovertarget="notifs" aria-label="Notifications, 3 unread" title="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="count">3</span></button>
+			<button class="icon-btn hide-sm" type="button" commandfor="custom" command="show-modal" aria-label="Customize theme" title="Customize"><svg class="i"><use href="#i-layers"/></svg></button>
+			<span class="avatar" aria-hidden="true">DK</span>
+		</header>
+		<!-- /@shell:top -->
+
+		<main class="page" id="content">
+<!-- @page -->
+			<div class="page-head">
+				<div>
+					<h1>Settings</h1>
+					<p>Workspace, agent behaviour and channels. Changes save together.</p>
+				</div>
+			</div>
+
+			<div class="settings">
+				<nav class="subnav" aria-label="Settings sections">
+					<a href="#s-workspace" aria-current="true">Workspace</a>
+					<a href="#s-agent">Agent behaviour</a>
+					<a href="#s-channels">Channels</a>
+					<a href="#s-import">Import</a>
+					<a href="#s-danger">Danger zone</a>
+				</nav>
+
+				<form data-savebar="savebar" data-msg="Settings saved" novalidate>
+					<section class="form-sec" id="s-workspace">
+						<header><h2>Workspace</h2><p>How your business appears in drafts and on booking pages.</p></header>
+						<div class="tile">
+							<div class="fld-row">
+								<div class="fld"><label for="f-name">Business name</label><input class="input" id="f-name" name="name" required value="Relay Studio"><span class="hint">Shown in every signature.</span><span class="err"><svg class="i-sm"><use href="#i-alert"/></svg>Enter a business name.</span></div>
+								<div class="fld"><label for="f-email">Reply-to email</label><input class="input" id="f-email" type="email" name="email" required value="hello@example.com" autocomplete="email"><span class="hint">Replies land in the inbox.</span><span class="err"><svg class="i-sm"><use href="#i-alert"/></svg>Use an address like name@company.com.</span></div>
+							</div>
+							<div class="fld-row">
+								<div class="fld"><label for="f-tz">Time zone</label><select class="input" id="f-tz" name="tz"><option>Central (Chicago)</option><option>Eastern (New York)</option><option>Mountain (Denver)</option><option>Pacific (Los Angeles)</option></select></div>
+								<div class="fld"><label for="f-quiet">Quiet hours start</label><input class="input" id="f-quiet" type="time" name="quiet" value="20:00"><span class="hint">No agent drafts go out after this.</span></div>
+							</div>
+							<div class="fld"><label for="f-about">What you sell, in a sentence</label><textarea class="input" id="f-about" name="about" rows="3">Same-week bookings for local service businesses.</textarea><span class="hint">Agents use this to stay on topic. 2 sentences at most.</span></div>
+						</div>
+					</section>
+
+					<section class="form-sec" id="s-agent">
+						<header><h2>Agent behaviour</h2><p>How much the agent does before a person steps in.</p></header>
+						<div class="tile">
+							<fieldset class="rcards">
+								<legend class="sr-only">Approval level</legend>
+								<label class="rcard"><input type="radio" name="level" value="draft" checked><b>Draft only</b><small>Every message waits for approval</small></label>
+								<label class="rcard"><input type="radio" name="level" value="routine"><b>Routine replies</b><small>Confirmations send; anything new waits</small></label>
+							</fieldset>
+							<div>
+								<label class="set-row"><span class="txt"><b>Pause on pricing questions</b><span>Hands the thread to you with a note.</span></span><input class="switch" type="checkbox" role="switch" name="pricing" checked></label>
+								<label class="set-row"><span class="txt"><b>Follow up after 2 days of silence</b><span>One nudge, then the thread closes.</span></span><input class="switch" type="checkbox" role="switch" name="nudge" checked></label>
+								<label class="set-row"><span class="txt"><b>Weekend replies</b><span>Off means Monday morning drafts.</span></span><input class="switch" type="checkbox" role="switch" name="weekend"></label>
+							</div>
+							<div class="notice n-info"><svg class="i"><use href="#i-info"/></svg><div class="txt"><b>Opt-outs are always honoured</b><span>STOP, unsubscribe and similar replies end the thread on every channel.</span></div></div>
+						</div>
+					</section>
+
+					<section class="form-sec" id="s-channels">
+						<header><h2>Channels</h2><p>Where agents can draft. Each one needs its own sign-in.</p></header>
+						<div class="connects">
+							<div class="connect"><span class="ichip"><svg class="i"><use href="#i-mail"/></svg></span><span class="txt"><b>Email</b><span>hello@example.com</span></span><div class="foot"><span class="status s-won">Connected</span><button class="btn btn-sm" type="button" data-action="toast" data-msg="Email settings opened">Manage</button></div></div>
+							<div class="connect"><span class="ichip"><svg class="i"><use href="#i-message"/></svg></span><span class="txt"><b>SMS</b><span>(512) 555-0100</span></span><div class="foot"><span class="status s-wait">Number pending</span><button class="btn btn-sm" type="button" data-action="toast" data-msg="Verification resent">Resend</button></div></div>
+							<div class="connect"><span class="ichip"><svg class="i"><use href="#i-camera"/></svg></span><span class="txt"><b>Social DMs</b><span>Not connected</span></span><div class="foot"><span class="faint">Needs page access</span><button class="btn btn-sm" type="button" data-action="toast" data-msg="Opening sign-in" ><svg class="i-sm"><use href="#i-link"/></svg>Connect</button></div></div>
+						</div>
+					</section>
+
+					<section class="form-sec" id="s-import">
+						<header><h2>Import</h2><p>Bring leads in from a spreadsheet. We check for duplicates and opt-outs first.</p></header>
+						<div class="tile">
+							<label class="drop"><input type="file" name="csv" accept=".csv,text/csv" multiple aria-describedby="drop-hint"><svg class="i"><use href="#i-upload"/></svg><span><b>Drop a CSV here</b> or click to choose</span><span class="faint" id="drop-hint">Name, phone or email, and business. Up to 5,000 rows.</span><span class="files"></span></label>
+							<div class="notice n-warn"><svg class="i"><use href="#i-alert"/></svg><div class="txt"><b>2 rows skipped last import</b><span>Both numbers are on the do-not-contact list.</span></div></div>
+						</div>
+					</section>
+
+					<div class="savebar" id="savebar" hidden role="region" aria-label="Unsaved changes">
+						<span class="grow">You have unsaved changes</span>
+						<button class="btn btn-ghost btn-sm" type="reset">Discard</button>
+						<button class="btn btn-primary btn-sm" type="submit">Save changes</button>
+					</div>
+				</form>
+
+				<section class="form-sec after" id="s-danger">
+					<header><h2>Danger zone</h2><p>These cannot be undone.</p></header>
+					<div class="tile danger-zone">
+						<div class="set-row"><span class="txt"><b>Clear the agent's memory</b><span>Drafts restart from your settings only.</span></span><button class="btn btn-danger btn-sm" type="button" data-action="toast" data-msg="Memory cleared">Clear</button></div>
+						<div class="set-row"><span class="txt"><b>Delete workspace</b><span>Removes leads, threads and history for everyone.</span></span><button class="btn btn-danger btn-sm" type="button" commandfor="confirm-del" command="show-modal"><svg class="i-sm"><use href="#i-trash"/></svg>Delete</button></div>
+					</div>
+				</section>
+			</div>
+<!-- /@page -->
+		</main>
+		<footer class="foot"><span>© 2026 Relay</span><span>Agents draft · people send</span></footer>
+	</div>
+</div>
+
+<!-- @shell:overlays -->
+<div class="menu" id="notifs" popover aria-label="Notifications">
+	<div class="menu-head">
+		<h2>Notifications</h2><span class="tag" data-unread-count>3 new</span>
+		<span class="grow"></span>
+		<button class="btn btn-ghost btn-sm" type="button" data-action="mark-read">Mark all read</button>
+	</div>
+	<div style="padding:0 var(--space-4) var(--space-3)">
+		<div class="seg" role="tablist" id="notif-tabs" aria-label="Show">
+			<button role="tab" aria-selected="true" data-value="all">All</button>
+			<button role="tab" aria-selected="false" data-value="unread">Unread</button>
+		</div>
+	</div>
+	<div class="menu-list">
+		<div class="notif" data-unread><span class="avatar">MO</span><div class="txt"><b>Maya Ortiz replied</b><span>"Saturday works, what times?"</span><time>8 min ago</time></div></div>
+		<div class="notif" data-unread><span class="ichip"><svg class="i"><use href="#i-calendar"/></svg></span><div class="txt"><b>Call booked</b><span>Lee Hardware · Tue 2:00</span><time>40 min ago</time></div></div>
+		<div class="notif" data-unread><span class="ichip t-warn"><svg class="i"><use href="#i-shield"/></svg></span><div class="txt"><b>Thread paused for review</b><span>Pricing question from Grace Liu</span><time>1 h ago</time></div></div>
+		<div class="notif"><span class="ichip"><svg class="i"><use href="#i-trophy"/></svg></span><div class="txt"><b>Weekly goal reached</b><span>30 calls booked</span><time>Yesterday</time></div></div>
+	</div>
+	<div class="menu-foot"><a class="btn btn-ghost btn-sm" href="inbox.html">Open inbox</a></div>
+</div>
+
+<dialog class="drawer" id="custom" closedby="any" aria-labelledby="custom-h">
+	<div class="drawer-head">
+		<h2 id="custom-h">Customize</h2>
+		<button class="icon-btn" type="button" commandfor="custom" command="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+		<p>Saved on this device.</p>
+	</div>
+	<div class="drawer-body">
+		<fieldset class="opt-group" style="border:0;margin:0;padding:0">
+			<h3>LOOK</h3>
+			<div class="presets">
+				<label class="preset"><input type="radio" name="look" value="light"><span class="thumb" data-t="light"><i></i><i></i></span><b>Light</b><small>Sand ground</small></label>
+				<label class="preset"><input type="radio" name="look" value="dark"><span class="thumb" data-t="dark"><i></i><i></i></span><b>Dark</b><small>Graphite ground</small></label>
+				<label class="preset"><input type="radio" name="look" value="split"><span class="thumb" data-t="split"><i></i><i></i></span><b>Split</b><small>Dark sidebar</small></label>
+			</div>
+		</fieldset>
+		<div class="opt-group">
+			<h3>LAYOUT</h3>
+			<label class="toggle-row"><span>Compact density</span><input type="checkbox" name="density"></label>
+			<label class="toggle-row"><span>Icon-only sidebar</span><input type="checkbox" name="rail"></label>
+		</div>
+	</div>
+	<div class="drawer-foot"><button class="btn" type="button" data-action="reset-prefs">Reset to defaults</button></div>
+</dialog>
+
+<dialog class="cmd" id="cmd" closedby="any" aria-label="Command menu">
+	<input class="cmd-input" type="search" placeholder="Type a command or search" aria-label="Command">
+	<div class="cmd-list">
+		<a class="cmd-item" href="inbox.html">Open inbox<span class="kbd">G I</span></a>
+		<a class="cmd-item" href="calendar.html">Open calendar<span class="kbd">G C</span></a>
+		<button class="cmd-item" type="button" data-action="toggle-theme">Toggle dark mode<span class="kbd">T</span></button>
+		<button class="cmd-item" type="button" data-action="toggle-sidebar">Collapse sidebar<span class="kbd">[</span></button>
+	</div>
+</dialog>
+
+<ol class="toasts" id="toast" popover="manual" aria-label="Notifications"></ol>
+<dialog class="modal" id="confirm-del" closedby="any" aria-labelledby="del-h">
+	<div class="modal-body">
+		<span class="ichip t-danger"><svg class="i"><use href="#i-trash"/></svg></span>
+		<h2 id="del-h">Delete this workspace?</h2>
+		<p>Leads, threads and history go for everyone on the team. Type <b>Relay Studio</b> to confirm.</p>
+		<div class="fld"><label for="del-type">Workspace name</label><input class="input" id="del-type" autocomplete="off" data-confirm="Relay Studio" data-confirm-for="del-go"></div>
+	</div>
+	<div class="modal-foot">
+		<button class="btn" type="button" commandfor="confirm-del" command="close">Cancel</button>
+		<button class="btn btn-danger solid" id="del-go" type="button" disabled data-action="toast" data-kind="error" data-msg="Demo only: nothing was deleted" commandfor="confirm-del" command="close">Delete workspace</button>
+	</div>
+</dialog>
+<button class="fab" type="button" commandfor="custom" command="show-modal" aria-label="Customize theme"><svg class="i"><use href="#i-gear"/></svg></button>
+<!-- /@shell:overlays -->
+<script src="app.js"></script>
+</body>
+</html>

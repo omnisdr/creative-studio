@@ -1,0 +1,48 @@
+# Secrets & local runtime state (never commit)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/.usage.json
+.mcp.json
+
+# Dependencies & build artifacts
+node_modules/
+**/node_modules/
+dist/
+.DS_Store
+Thumbs.db
+
+# Local generated creative work & private assets (keep only OSS test fixtures)
+creative/
+assets/*
+!assets/icon.svg
+!assets/nano-banana-3-test.png
+!assets/nano-banana-mcp-architecture.png
+
+# Local per-agent workspace skill mirrors & local style overlays (canonical OSS source lives in skills/)
+.agents/
+.claude/
+.gemini/
+**/*.local.md
+
+# Private brand overlays for templates (fonts, token values)
+**/*.local.css
+**/*.local/
+**/*.local.*
+
+# Session scratch
+null/
+reports/
+research_notes/
+
+# Studio editor local run output
+studio-editor/server.log
+studio-editor/qa/*.png
+studio-editor/qa/*.log
+studio-editor/projects/*/index.html.tmp
+studio-editor/projects/*/lib/
+studio-editor/projects/*/renders/
+studio-editor/projects/*/assets/.peaks/

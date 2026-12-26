@@ -1,0 +1,33 @@
+{
+  "description": "Makes the app ask you before an approval to spend money is recorded, and keeps the spending record from being edited by hand.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/spend-guard.mjs"
+            ],
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "mcp_.*([Hh][Ii][Gg][Gg][Ss][Ff][Ii][Ee][Ll][Dd]|[_-][Ff][Aa][Ll]([_-]|[Aa][Ii])|[Rr][Ee][Pp][Ll][Ii][Cc][Aa][Tt][Ee]|[Rr][Uu][Nn][Ww][Aa][Yy]|[Kk][Ll][Ii][Nn][Gg]|[Ll][Uu][Mm][Aa]|[_-][Kk][Ii][Ee]([_-]|[Aa][Ii])|[Hh][Ee][Yy][Gg][Ee][Nn]|[Mm][Ii][Nn][Ii][Mm][Aa][Xx]|[_-][Pp][Ii][Kk][Aa]).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/spend-guard.mjs"
+            ],
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

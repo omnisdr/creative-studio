@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Premium app kit</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="app.css">
+<!-- boot.js sets theme/chrome/density/sidebar before paint and loads ?brand=<name> from brands/ -->
+<script src="boot.js"></script>
+</head>
+<body class="aurora">
+<script src="icons.js"></script>
+<a class="sr-only" href="#content">Skip to content</a>
+<div class="shell">
+	<!-- @shell:side -->
+	<aside class="side" aria-label="Main">
+		<a class="brand" href="components.html">
+			<span class="brand-mark"><svg class="i"><use href="#i-spark"/></svg></span>
+			<span class="brand-name">Relay <small>Sales workspace</small></span>
+		</a>
+		<nav class="nav-group nav-primary" aria-label="Primary">
+			<span class="nav-label">Workspace</span>
+			<a class="nav-link" href="components.html" data-page="overview" title="Overview" aria-current="page"><svg class="i"><use href="#i-grid"/></svg><span class="nav-text">Overview</span></a>
+			<a class="nav-link" href="inbox.html" data-page="inbox" title="Inbox"><svg class="i"><use href="#i-inbox"/></svg><span class="nav-text">Inbox</span></a>
+			<a class="nav-link" href="pipeline.html" data-page="pipeline" title="Pipeline"><svg class="i"><use href="#i-columns"/></svg><span class="nav-text">Pipeline</span></a>
+			<a class="nav-link" href="calendar.html" data-page="calendar" title="Calendar"><svg class="i"><use href="#i-calendar"/></svg><span class="nav-text">Calendar</span></a>
+			<a class="nav-link" href="profile.html" data-page="profile" title="Profile"><svg class="i"><use href="#i-user"/></svg><span class="nav-text">Profile</span></a>
+		</nav>
+		<nav class="nav-group" aria-label="Insights">
+			<span class="nav-label">Insights</span>
+			<details class="nav-sub">
+				<summary title="Reports"><svg class="i"><use href="#i-chart"/></svg><span class="nav-text">Reports</span><svg class="i-sm chev"><use href="#i-chev-r"/></svg></summary>
+				<div class="nav-sub-list">
+					<a class="nav-link" href="components.html#pipeline">Pipeline</a>
+					<a class="nav-link" href="components.html#channels">Channels</a>
+					<a class="nav-link" href="components.html#agents">Agent activity</a>
+				</div>
+			</details>
+			<a class="nav-link" href="#" title="Campaigns"><svg class="i"><use href="#i-target"/></svg><span class="nav-text">Campaigns</span></a>
+			<a class="nav-link" href="#" title="Automations"><svg class="i"><use href="#i-bolt"/></svg><span class="nav-text">Automations</span></a>
+		</nav>
+		<nav class="nav-group" aria-label="Account">
+			<span class="nav-label">Account</span>
+			<a class="nav-link" href="settings.html" data-page="settings" title="Settings"><svg class="i"><use href="#i-gear"/></svg><span class="nav-text">Settings</span></a>
+		</nav>
+		<div class="side-foot">
+			<div class="user-card">
+				<span class="avatar" data-presence="on">DK</span>
+				<span class="who"><b>Dana Kim</b><small>dana@example.com</small></span>
+			</div>
+		</div>
+	</aside>
+	<!-- /@shell:side -->
+
+	<div class="main">
+		<!-- @shell:top -->
+		<header class="topbar">
+			<button class="icon-btn rail-toggle" type="button" data-action="toggle-sidebar" aria-label="Collapse sidebar" title="Collapse sidebar"><svg class="i"><use href="#i-panel"/></svg></button>
+			<button class="search" type="button" commandfor="cmd" command="show-modal" aria-label="Search (Ctrl+K)">
+				<svg class="i"><use href="#i-search"/></svg><span class="label grow">Search leads, threads, pages</span><span class="kbd hide-sm">Ctrl K</span>
+			</button>
+			<nav class="top-links" aria-label="Shortcuts"><a href="components.html#leads">Leads</a><a href="#">Reports</a><a href="#">Help</a></nav>
+			<span class="grow"></span>
+			<button class="icon-btn" type="button" data-action="toggle-theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="i"><use href="#i-moon"/></svg></button>
+			<button class="icon-btn" type="button" popovertarget="notifs" aria-label="Notifications, 3 unread" title="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="count">3</span></button>
+			<button class="icon-btn hide-sm" type="button" commandfor="custom" command="show-modal" aria-label="Customize theme" title="Customize"><svg class="i"><use href="#i-layers"/></svg></button>
+			<span class="avatar" aria-hidden="true">DK</span>
+		</header>
+		<!-- /@shell:top -->
+
+		<main class="page" id="content">
+<!-- @page -->
+			<div class="page-head">
+				<div>
+					<h1>Overview</h1>
+					<p>Thursday, Dec 11 · what your agents did and what needs you.</p>
+				</div>
+				<div class="actions">
+					<div class="seg" role="tablist" aria-label="Range">
+						<button role="tab" aria-selected="false" data-value="7d">7 days</button>
+						<button role="tab" aria-selected="true" data-value="30d">30 days</button>
+						<button role="tab" aria-selected="false" data-value="90d">Quarter</button>
+					</div>
+					<button class="btn" type="button" data-action="toast" data-msg="Export queued"><svg class="i"><use href="#i-download"/></svg>Export</button>
+				</div>
+			</div>
+
+			<section class="grid stretch" aria-label="Headline numbers">
+				<article class="tile s6">
+					<div class="hello">
+						<h2>Morning, Dana. 4 replies need you.</h2>
+						<p>Agents booked 3 calls overnight and paused 2 threads for review.</p>
+					</div>
+					<div class="metric">
+						<div class="metric-top"><span class="lbl">Monthly booked-call goal</span><b class="num">38 / 50</b></div>
+						<div class="meter fill" role="meter" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100" aria-label="Goal progress"><span style="--v:76"></span></div>
+					</div>
+					<div class="substats">
+						<div><b class="num">1,284</b><span>Leads reached</span></div>
+						<div><b class="num">212</b><span>Replies</span></div>
+						<div><b class="num">16.5%</b><span>Reply rate</span></div>
+					</div>
+					<div class="tile-foot">
+						<span><svg class="i-sm"><use href="#i-clock"/></svg> Next call <b>10:30</b></span>
+						<span class="grow"></span>
+						<a class="btn btn-primary btn-sm" href="inbox.html">Review replies<svg class="i-sm"><use href="#i-arrow-r"/></svg></a>
+					</div>
+				</article>
+
+				<article class="tile s3">
+					<div class="kpi-head"><span class="ichip"><svg class="i"><use href="#i-message"/></svg></span>Replies<span class="delta"><svg class="i-sm"><use href="#i-trend-up"/></svg>12.4%</span></div>
+					<div class="kpi-value num">212<small>this month</small></div>
+					<div class="bleed"><svg class="chart" data-chart="spark" data-h="92" role="img" aria-label="Replies trend, rising" data-values='{"values":[12,14,11,17,15,19,18,22,20,26,24,29]}'></svg></div>
+				</article>
+
+				<article class="tile s3">
+					<div class="kpi-head"><span class="ichip"><svg class="i"><use href="#i-calendar"/></svg></span>Calls booked<span class="delta down"><svg class="i-sm"><use href="#i-trend-down"/></svg>3.1%</span></div>
+					<div class="kpi-value num">38<small>of 50</small></div>
+					<div class="bleed"><svg class="chart" data-chart="spark" data-h="92" role="img" aria-label="Calls booked trend, slightly down" data-values='{"values":[5,6,4,7,6,5,8,6,5,4,6,5],"color":"var(--chart-3)","fill":"lines"}'></svg></div>
+				</article>
+			</section>
+
+			<section class="grid stretch" id="pipeline" aria-label="Pipeline">
+				<article class="tile s8">
+					<header class="tile-head">
+						<h2>Pipeline value</h2>
+						<p class="tile-desc">Open opportunity value vs. won</p>
+						<div class="tile-action">
+							<div class="seg" role="tablist" aria-label="Pipeline range" aria-controls="pipe-chart">
+								<button role="tab" aria-selected="false" data-value="w">Weekly</button>
+								<button role="tab" aria-selected="true" data-value="m">Monthly</button>
+							</div>
+						</div>
+					</header>
+					<div class="legend"><span style="--c:var(--chart-1)">Open pipeline</span><span style="--c:var(--chart-3)">Won</span></div>
+					<div><svg class="chart" id="pipe-chart" data-chart="area" data-h="260" role="img" aria-label="Pipeline value chart; open pipeline grows from 18k to 46k, won from 6k to 21k"
+						data-values='{"unit":"$","labels":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"series":[{"name":"Open","color":"var(--chart-1)","values":[18000,21000,19500,24000,26500,25000,30000,33500,31000,38000,41000,46000]},{"name":"Won","color":"var(--chart-3)","values":[6000,7200,6800,9000,8800,11000,12500,12000,14800,16500,18200,21000]}]}'
+						data-sets='{"m":{"unit":"$","labels":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"series":[{"name":"Open","color":"var(--chart-1)","values":[18000,21000,19500,24000,26500,25000,30000,33500,31000,38000,41000,46000]},{"name":"Won","color":"var(--chart-3)","values":[6000,7200,6800,9000,8800,11000,12500,12000,14800,16500,18200,21000]}]},"w":{"unit":"$","labels":["W1","W2","W3","W4","W5","W6","W7","W8"],"series":[{"name":"Open","color":"var(--chart-1)","values":[9200,10400,9800,11800,12100,13900,12800,14600]},{"name":"Won","color":"var(--chart-3)","values":[2100,2600,2400,3500,3300,4200,4000,5100]}]}}'></svg></div>
+					<div class="figures">
+						<div><span class="lbl">Open pipeline</span><span class="val num">$46.0k</span><span class="delta"><svg class="i-sm"><use href="#i-trend-up"/></svg>12%</span></div>
+						<div><span class="lbl">Won this month</span><span class="val num">$21.0k</span><span class="delta"><svg class="i-sm"><use href="#i-trend-up"/></svg>15%</span></div>
+						<div><span class="lbl">Avg. deal</span><span class="val num">$1,750</span><span class="delta down"><svg class="i-sm"><use href="#i-trend-down"/></svg>2%</span></div>
+					</div>
+				</article>
+
+				<article class="tile s4">
+					<header class="tile-head">
+						<h2>Lead sources</h2>
+						<p class="tile-desc">Where this month's 1,284 leads came from</p>
+						<div class="tile-action"><button class="icon-btn" type="button" aria-label="More options"><svg class="i"><use href="#i-more"/></svg></button></div>
+					</header>
+					<div class="ring-wrap"><svg class="chart" data-chart="ring" style="max-inline-size:210px" role="img" aria-label="Lead sources: maps 46%, referrals 27%, website 18%, events 9%"
+						data-values='{"values":[46,27,18,9],"colors":["var(--chart-1)","var(--chart-3)","var(--chart-2)","var(--chart-4)"],"label":"1,284","sub":"leads"}'></svg></div>
+					<div class="rows">
+						<div class="row"><span class="dotline" style="--c:var(--chart-1)"></span><span class="txt">Maps listings</span><span class="end num">46%</span></div>
+						<div class="row"><span class="dotline" style="--c:var(--chart-3)"></span><span class="txt">Referrals</span><span class="end num">27%</span></div>
+						<div class="row"><span class="dotline" style="--c:var(--chart-2)"></span><span class="txt">Website form</span><span class="end num">18%</span></div>
+						<div class="row"><span class="dotline" style="--c:var(--chart-4)"></span><span class="txt">Events</span><span class="end num">9%</span></div>
+					</div>
+				</article>
+			</section>
+
+			<section class="grid stretch" aria-label="Agent metrics">
+				<article class="tile s3" data-size="sm">
+					<div class="kpi-head"><span class="ichip"><svg class="i"><use href="#i-send"/></svg></span>Drafts sent</div>
+					<div class="micro"><div class="kpi-value num">864</div><svg class="chart" data-chart="dots" role="img" aria-label="Drafts sent per day over two weeks" data-values='{"values":[0.4,0.6,0.5,0.8,0.6,0.4,0.2,0.6,0.8,1,0.8,0.6,0.4,0.8]}'></svg></div>
+				</article>
+				<article class="tile s3" data-size="sm">
+					<div class="kpi-head"><span class="ichip"><svg class="i"><use href="#i-clock"/></svg></span>Median reply time</div>
+					<div class="micro"><div class="kpi-value num">4m 12s</div><svg class="chart" data-chart="barseg" role="img" aria-label="Reply time by hour, last four hours fastest" data-values='{"values":[8,6,9,7,5,6,4,5,3,4,3,2,3,2,2,1],"hot":4}'></svg></div>
+				</article>
+				<article class="tile s3" data-size="sm">
+					<div class="kpi-head"><span class="ichip"><svg class="i"><use href="#i-shield"/></svg></span>Approval rate</div>
+					<div class="micro"><div class="kpi-value num">92%</div><div class="meter fill" role="meter" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Approval rate"><span style="--v:92"></span></div><span class="faint" style="font-size:var(--text-xs)">Drafts approved without edits</span></div>
+				</article>
+				<article class="tile s3" data-size="sm">
+					<div class="kpi-head"><span class="ichip t-warn"><svg class="i"><use href="#i-phone"/></svg></span>Opt-outs</div>
+					<div class="micro"><div class="kpi-value num">0.6%</div><div class="meter t-warn" role="meter" aria-valuenow="6" aria-valuemin="0" aria-valuemax="100" aria-label="Opt-out rate against 10% ceiling"><span style="--v:6"></span></div><span class="faint" style="font-size:var(--text-xs)">Ceiling 10% · all suppressed</span></div>
+				</article>
+			</section>
+
+			<section class="grid stretch" id="agents" aria-label="Needs you">
+				<article class="tile s7">
+					<header class="tile-head">
+						<h2>Waiting for you</h2>
+						<p class="tile-desc">Agents draft; a person sends. Nothing goes out unapproved.</p>
+					</header>
+					<div class="gate-row"><span class="step-dot"><svg><use href="#i-check"/></svg></span><div><b>Reply read and classified</b><p class="gate-meta">Interested · asks about Saturday availability</p></div></div>
+					<div class="gate-row"><span class="step-dot"><svg><use href="#i-check"/></svg></span><div><b>Draft written in your voice</b><p class="gate-meta">Checked against do-not-contact and quiet hours</p></div></div>
+					<div class="gate-row now"><span class="step-dot"><svg><use href="#i-user"/></svg></span><div class="grow"><b>Waiting for a person to send</b><p class="gate-meta">Maya Ortiz · Ortiz Floral · via SMS</p></div></div>
+					<p class="draft" id="gate-draft">Hi Maya, Saturday works. I have 10:00 or 1:30 open for a 15-minute call, whichever suits the shop better.</p>
+					<div class="actions">
+						<button class="btn btn-primary" type="button" data-approve="gate-draft" data-msg="Sent to Maya"><svg class="i"><use href="#i-send"/></svg>Approve and send</button>
+						<a class="btn" href="inbox.html">Edit in inbox</a>
+						<button class="btn btn-ghost" type="button" data-action="toast" data-msg="Draft discarded">Discard</button>
+					</div>
+				</article>
+
+				<article class="tile s5">
+					<header class="tile-head">
+						<h2>Calls this week</h2>
+						<p class="tile-desc">Booked calls per day; peak filled</p>
+					</header>
+					<svg class="chart" data-chart="bars" data-h="160" role="img" aria-label="Calls booked per day: Mon 4, Tue 6, Wed 9, Thu 5, Fri 7, Sat 3, Sun 2" data-values='{"labels":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"values":[4,6,9,5,7,3,2]}'></svg>
+					<div class="quad">
+						<div><span>Booked</span><b class="num">36</b></div>
+						<div><span>Showed</span><b class="num">31</b></div>
+						<div><span>Rescheduled</span><b class="num">4</b></div>
+						<div><span>No-show</span><b class="num">1</b></div>
+					</div>
+				</article>
+			</section>
+
+			<section class="grid stretch" aria-label="Breakdown">
+				<article class="tile s4" id="channels">
+					<header class="tile-head"><h2>Channels</h2><p class="tile-desc">Replies by channel</p></header>
+					<div class="stack" aria-hidden="true"><span style="--v:52;--c:var(--chart-1)"></span><span style="--v:31;--c:var(--chart-3)"></span><span style="--v:17;--c:var(--chart-2)"></span></div>
+					<div class="rows">
+						<div class="row"><span class="ichip"><svg class="i"><use href="#i-message"/></svg></span><span class="txt"><b>SMS</b><span>110 replies</span></span><span class="end"><b class="num">52%</b><span>+4%</span></span></div>
+						<div class="row"><span class="ichip"><svg class="i"><use href="#i-mail"/></svg></span><span class="txt"><b>Email</b><span>66 replies</span></span><span class="end"><b class="num">31%</b><span>+1%</span></span></div>
+						<div class="row"><span class="ichip"><svg class="i"><use href="#i-camera"/></svg></span><span class="txt"><b>Social DM</b><span>36 replies</span></span><span class="end"><b class="num">17%</b><span>−2%</span></span></div>
+					</div>
+				</article>
+
+				<article class="tile s4">
+					<header class="tile-head"><h2>Activity</h2><p class="tile-desc">Latest agent and team actions</p></header>
+					<ol class="timeline">
+						<li><span class="ichip"><svg class="i"><use href="#i-calendar"/></svg></span><div class="txt"><b>Call booked with Lee Hardware</b><span>Agent confirmed Tue 2:00</span><time>8 min ago</time></div></li>
+						<li><span class="ichip"><svg class="i"><use href="#i-send"/></svg></span><div class="txt"><b>Dana sent 6 approved replies</b><span>Batch from the morning queue</span><time>40 min ago</time></div></li>
+						<li><span class="ichip t-warn"><svg class="i"><use href="#i-shield"/></svg></span><div class="txt"><b>2 threads paused</b><span>Pricing questions need a person</span><time>1 h ago</time></div></li>
+					</ol>
+				</article>
+
+				<article class="tile s4">
+					<header class="tile-head"><h2>Goals</h2><p class="tile-desc">Month to date</p></header>
+					<div class="ring-wrap"><svg class="chart" data-chart="radial" style="max-inline-size:190px" role="img" aria-label="Goals: calls 76%, replies 64%, revenue 48%" data-values='{"values":[76,64,48],"colors":["var(--chart-1)","var(--chart-3)","var(--chart-2)"],"label":"76%","sub":"calls"}'></svg></div>
+					<div class="legend" style="justify-content:center"><span style="--c:var(--chart-1)">Calls</span><span style="--c:var(--chart-3)">Replies</span><span style="--c:var(--chart-2)">Revenue</span></div>
+				</article>
+			</section>
+
+			<section class="tile" id="leads" data-table aria-labelledby="leads-h">
+				<header class="tile-head">
+					<h2 id="leads-h">Leads</h2>
+					<p class="tile-desc">Everyone your agents are working, newest first</p>
+					<div class="tile-action"><button class="btn btn-primary btn-sm" type="button" data-action="toast" data-msg="Import started"><svg class="i-sm"><use href="#i-plus"/></svg>Add leads</button></div>
+				</header>
+				<div class="tbl-tools">
+					<label class="field"><svg class="i"><use href="#i-search"/></svg><input class="input" type="search" placeholder="Search leads" aria-label="Search leads" data-table-search></label>
+					<div class="seg" role="tablist" aria-label="Filter by status" data-table-filter>
+						<button role="tab" aria-selected="true" data-value="all">All</button>
+						<button role="tab" aria-selected="false" data-value="new">New</button>
+						<button role="tab" aria-selected="false" data-value="wait">Waiting</button>
+						<button role="tab" aria-selected="false" data-value="won">Won</button>
+						<button role="tab" aria-selected="false" data-value="lost">Lost</button>
+					</div>
+					<span class="grow"></span>
+					<button class="btn btn-sm" type="button" popovertarget="cols"><svg class="i-sm"><use href="#i-columns"/></svg>Columns</button>
+					<div class="menu cols-menu" id="cols" popover>
+						<label><input type="checkbox" data-col="channel" checked> Channel</label>
+						<label><input type="checkbox" data-col="value" checked> Value</label>
+						<label><input type="checkbox" data-col="owner" checked> Owner</label>
+					</div>
+				</div>
+				<div class="tbl-wrap">
+					<table>
+						<thead><tr>
+							<th style="inline-size:40px"><input type="checkbox" data-check-all aria-label="Select all on this page"></th>
+							<th data-key="name"><button class="sort" type="button">Lead<svg class="i-sm"><use href="#i-sort"/></svg></button></th>
+							<th>Status</th>
+							<th data-c="channel">Channel</th>
+							<th data-key="value" data-c="value"><button class="sort" type="button">Value<svg class="i-sm"><use href="#i-sort"/></svg></button></th>
+							<th data-c="owner">Owner</th>
+							<th data-key="age"><button class="sort" type="button">Last touch<svg class="i-sm"><use href="#i-sort"/></svg></button></th>
+						</tr></thead>
+						<tbody>
+							<tr data-status="wait" data-name="Maya Ortiz" data-value="1800" data-age="1"><td><input type="checkbox" aria-label="Select Maya Ortiz"></td><td><span class="who"><span class="avatar">MO</span><span class="txt"><b>Maya Ortiz</b><span>Ortiz Floral</span></span></span></td><td><span class="status s-wait">Waiting on you</span></td><td data-c="channel">SMS</td><td data-c="value" class="num">$1,800</td><td data-c="owner">Dana</td><td class="faint">8 min</td></tr>
+							<tr data-status="new" data-name="Sam Novak" data-value="2400" data-age="2"><td><input type="checkbox" aria-label="Select Sam Novak"></td><td><span class="who"><span class="avatar">SN</span><span class="txt"><b>Sam Novak</b><span>Novak Auto Care</span></span></span></td><td><span class="status s-agent agent-active">Agent drafting</span></td><td data-c="channel">Email</td><td data-c="value" class="num">$2,400</td><td data-c="owner">Agent</td><td class="faint">12 min</td></tr>
+							<tr data-status="won" data-name="Jordan Lee" data-value="3200" data-age="3"><td><input type="checkbox" aria-label="Select Jordan Lee"></td><td><span class="who"><span class="avatar">JL</span><span class="txt"><b>Jordan Lee</b><span>Lee Hardware</span></span></span></td><td><span class="status s-won">Call booked</span></td><td data-c="channel">SMS</td><td data-c="value" class="num">$3,200</td><td data-c="owner">Agent</td><td class="faint">1 h</td></tr>
+							<tr data-status="new" data-name="Priya Shah" data-value="950" data-age="4"><td><input type="checkbox" aria-label="Select Priya Shah"></td><td><span class="who"><span class="avatar">PS</span><span class="txt"><b>Priya Shah</b><span>Shah Dental</span></span></span></td><td><span class="status s-new">New</span></td><td data-c="channel">Website</td><td data-c="value" class="num">$950</td><td data-c="owner">Unassigned</td><td class="faint">2 h</td></tr>
+							<tr data-status="lost" data-name="Ben Carter" data-value="1200" data-age="5"><td><input type="checkbox" aria-label="Select Ben Carter"></td><td><span class="who"><span class="avatar">BC</span><span class="txt"><b>Ben Carter</b><span>Carter Roofing</span></span></span></td><td><span class="status s-lost">Opted out</span></td><td data-c="channel">SMS</td><td data-c="value" class="num">$1,200</td><td data-c="owner">Dana</td><td class="faint">5 h</td></tr>
+							<tr data-status="won" data-name="Ana Ruiz" data-value="2750" data-age="6"><td><input type="checkbox" aria-label="Select Ana Ruiz"></td><td><span class="who"><span class="avatar">AR</span><span class="txt"><b>Ana Ruiz</b><span>Ruiz Studio</span></span></span></td><td><span class="status s-won">Call booked</span></td><td data-c="channel">Social DM</td><td data-c="value" class="num">$2,750</td><td data-c="owner">Dana</td><td class="faint">1 d</td></tr>
+							<tr data-status="new" data-name="Tom Becker" data-value="600" data-age="7"><td><input type="checkbox" aria-label="Select Tom Becker"></td><td><span class="who"><span class="avatar">TB</span><span class="txt"><b>Tom Becker</b><span>Becker Bakery</span></span></span></td><td><span class="status s-new">New</span></td><td data-c="channel">Maps</td><td data-c="value" class="num">$600</td><td data-c="owner">Unassigned</td><td class="faint">1 d</td></tr>
+							<tr data-status="wait" data-name="Grace Liu" data-value="1450" data-age="8"><td><input type="checkbox" aria-label="Select Grace Liu"></td><td><span class="who"><span class="avatar">GL</span><span class="txt"><b>Grace Liu</b><span>Liu Physio</span></span></span></td><td><span class="status s-wait">Waiting on you</span></td><td data-c="channel">Email</td><td data-c="value" class="num">$1,450</td><td data-c="owner">Dana</td><td class="faint">2 d</td></tr>
+						</tbody>
+					</table>
+					<div class="empty" data-empty hidden><svg class="i"><use href="#i-search"/></svg><h3>No leads match</h3><p>Try a different name or clear the status filter.</p></div>
+				</div>
+				<div class="pager">
+					<span data-selected-info>0 of 8 selected</span>
+					<span class="grow"></span>
+					<label>Rows <select data-page-size aria-label="Rows per page"><option>5</option><option>10</option><option>25</option></select></label>
+					<span data-page-info>Page 1 of 2</span>
+					<button class="icon-btn" type="button" data-page="prev" aria-label="Previous page"><svg class="i"><use href="#i-chev-l"/></svg></button>
+					<button class="icon-btn" type="button" data-page="next" aria-label="Next page"><svg class="i"><use href="#i-chev-r"/></svg></button>
+				</div>
+			</section>
+
+			<section class="empty" aria-label="Saved views">
+				<span class="ichip"><svg class="i"><use href="#i-layers"/></svg></span>
+				<h3>No saved views yet</h3>
+				<p>Filter the leads table, then save it here to reopen it in one click.</p>
+				<button class="btn btn-sm" type="button" data-action="toast" data-msg="View saved">Save current view</button>
+			</section>
+<!-- /@page -->
+		</main>
+		<footer class="foot"><span>© 2026 Relay</span><span>Agents draft · people send</span></footer>
+	</div>
+</div>
+
+<!-- @shell:overlays -->
+<div class="menu" id="notifs" popover aria-label="Notifications">
+	<div class="menu-head">
+		<h2>Notifications</h2><span class="tag" data-unread-count>3 new</span>
+		<span class="grow"></span>
+		<button class="btn btn-ghost btn-sm" type="button" data-action="mark-read">Mark all read</button>
+	</div>
+	<div style="padding:0 var(--space-4) var(--space-3)">
+		<div class="seg" role="tablist" id="notif-tabs" aria-label="Show">
+			<button role="tab" aria-selected="true" data-value="all">All</button>
+			<button role="tab" aria-selected="false" data-value="unread">Unread</button>
+		</div>
+	</div>
+	<div class="menu-list">
+		<div class="notif" data-unread><span class="avatar">MO</span><div class="txt"><b>Maya Ortiz replied</b><span>"Saturday works, what times?"</span><time>8 min ago</time></div></div>
+		<div class="notif" data-unread><span class="ichip"><svg class="i"><use href="#i-calendar"/></svg></span><div class="txt"><b>Call booked</b><span>Lee Hardware · Tue 2:00</span><time>40 min ago</time></div></div>
+		<div class="notif" data-unread><span class="ichip t-warn"><svg class="i"><use href="#i-shield"/></svg></span><div class="txt"><b>Thread paused for review</b><span>Pricing question from Grace Liu</span><time>1 h ago</time></div></div>
+		<div class="notif"><span class="ichip"><svg class="i"><use href="#i-trophy"/></svg></span><div class="txt"><b>Weekly goal reached</b><span>30 calls booked</span><time>Yesterday</time></div></div>
+	</div>
+	<div class="menu-foot"><a class="btn btn-ghost btn-sm" href="inbox.html">Open inbox</a></div>
+</div>
+
+<dialog class="drawer" id="custom" closedby="any" aria-labelledby="custom-h">
+	<div class="drawer-head">
+		<h2 id="custom-h">Customize</h2>
+		<button class="icon-btn" type="button" commandfor="custom" command="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+		<p>Saved on this device.</p>
+	</div>
+	<div class="drawer-body">
+		<fieldset class="opt-group" style="border:0;margin:0;padding:0">
+			<h3>LOOK</h3>
+			<div class="presets">
+				<label class="preset"><input type="radio" name="look" value="light"><span class="thumb" data-t="light"><i></i><i></i></span><b>Light</b><small>Sand ground</small></label>
+				<label class="preset"><input type="radio" name="look" value="dark"><span class="thumb" data-t="dark"><i></i><i></i></span><b>Dark</b><small>Graphite ground</small></label>
+				<label class="preset"><input type="radio" name="look" value="split"><span class="thumb" data-t="split"><i></i><i></i></span><b>Split</b><small>Dark sidebar</small></label>
+			</div>
+		</fieldset>
+		<div class="opt-group">
+			<h3>LAYOUT</h3>
+			<label class="toggle-row"><span>Compact density</span><input type="checkbox" name="density"></label>
+			<label class="toggle-row"><span>Icon-only sidebar</span><input type="checkbox" name="rail"></label>
+		</div>
+	</div>
+	<div class="drawer-foot"><button class="btn" type="button" data-action="reset-prefs">Reset to defaults</button></div>
+</dialog>
+
+<dialog class="cmd" id="cmd" closedby="any" aria-label="Command menu">
+	<input class="cmd-input" type="search" placeholder="Type a command or search" aria-label="Command">
+	<div class="cmd-list">
+		<a class="cmd-item" href="inbox.html">Open inbox<span class="kbd">G I</span></a>
+		<a class="cmd-item" href="calendar.html">Open calendar<span class="kbd">G C</span></a>
+		<button class="cmd-item" type="button" data-action="toggle-theme">Toggle dark mode<span class="kbd">T</span></button>
+		<button class="cmd-item" type="button" data-action="toggle-sidebar">Collapse sidebar<span class="kbd">[</span></button>
+	</div>
+</dialog>
+
+<ol class="toasts" id="toast" popover="manual" aria-label="Notifications"></ol>
+<button class="fab" type="button" commandfor="custom" command="show-modal" aria-label="Customize theme"><svg class="i"><use href="#i-gear"/></svg></button>
+<!-- /@shell:overlays -->
+<script src="app.js"></script>
+</body>
+</html>

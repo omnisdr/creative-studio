@@ -1,0 +1,29 @@
+{
+  "name": "creative-studio",
+  "version": "3.0.0",
+  "description": "Make product photos, ads, videos, websites and brand kits by describing what you want. Shows the price and asks before it spends anything.",
+  "mcpServers": {
+    "nano-banana": {
+      "command": "node",
+      "args": [
+        "${extensionPath}/skills/creative-studio/mcp/server.mjs"
+      ],
+      "env": {}
+    }
+  },
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "Gemini API Key",
+      "description": "Makes images, voice, music, video and transcripts. Get one at https://aistudio.google.com/apikey.",
+      "envVar": "GEMINI_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Spending limit per job (USD)",
+      "description": "Optional. Works up to this amount on each job without asking, and never past it.",
+      "envVar": "NANO_BANANA_JOB_CAP_USD",
+      "sensitive": false
+    }
+  ]
+}

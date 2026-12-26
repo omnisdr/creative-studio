@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "nano-banana": {
+      "command": "node",
+      "args": [
+        "./skills/creative-studio/mcp/server.mjs"
+      ]
+    }
+  }
+}

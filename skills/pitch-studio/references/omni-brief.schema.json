@@ -1,0 +1,667 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:creative-studio:omni-brief:1",
+  "title": "omni-brief/1",
+  "description": "A rep's pitch brief for one target business. Written by the rep's Gemini app skill (gemini-app/omni-pitch), turned into business.json + job.md by scripts/omni-brief.mjs, and run by workflows/10-pitch-pack.md. Facts are real or absent: every business fact has a source. Every object is closed; importers strip unknown keys against this schema (and report them) before checking, so a stored brief always validates strictly.",
+  "type": "object",
+  "required": [
+    "schema",
+    "rep",
+    "prospect",
+    "pack",
+    "business",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "omni-brief/1"
+    },
+    "rep": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "agency": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Footer credit on the demo site"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "prospect": {
+      "type": "object",
+      "required": [
+        "stage"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contact": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Who the rep talks to, e.g. 'Rozina (owner)'"
+        },
+        "stage": {
+          "enum": [
+            "cold",
+            "called",
+            "replied",
+            "meeting"
+          ]
+        },
+        "trading": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Is the business still open? What the rep saw, before anything is built",
+          "properties": {
+            "lastActive": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Date of the newest customer review or owner post, e.g. 2026-11-30" },
+            "seenOn": { "type": "string", "maxLength": 300, "description": "Where: a link, or 'Google reviews'" },
+            "closed": { "type": "boolean", "description": "true when their listing says permanently closed" }
+          }
+        },
+        "meetingAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?$",
+          "description": "ISO date or local date-time of the booked call or meeting, e.g. 2026-12-18 or 2026-12-18T14:00"
+        },
+        "pains": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "description": "What the prospect said or what the rep saw, in plain words"
+        },
+        "showFirst": {
+          "enum": [
+            "booking",
+            "voice",
+            "calendar",
+            "ads",
+            "video"
+          ],
+          "description": "What the demo should lead with"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1200
+        }
+      }
+    },
+    "pack": {
+      "type": "object",
+      "required": [
+        "site"
+      ],
+      "additionalProperties": false,
+      "description": "What to build. The site is the core; everything else rides on its brand and photos.",
+      "properties": {
+        "site": {
+          "const": true
+        },
+        "voice": {
+          "type": "boolean",
+          "default": true,
+          "description": "Live AI phone receptionist on the deployed demo"
+        },
+        "brandKit": {
+          "type": "boolean",
+          "default": true
+        },
+        "ads": {
+          "oneOf": [
+            {
+              "const": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "count"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4,
+                  "description": "Distinct ad visuals; every format of one visual is free"
+                },
+                "formats": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "1:1",
+                      "4:5",
+                      "9:16",
+                      "16:9",
+                      "1.91:1"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "angle": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "description": "The offer or hook, in the rep's words"
+                }
+              }
+            }
+          ]
+        },
+        "promo": {
+          "type": "boolean",
+          "default": false,
+          "description": "15 to 30 second walkthrough video of the demo, with a music bed"
+        },
+        "productShots": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "default": 0,
+          "description": "Studio shots from the business's own product photos"
+        },
+        "layeredHero": {
+          "type": "boolean",
+          "default": false,
+          "description": "Depth/parallax hero from a real photo (text behind the subject)"
+        }
+      }
+    },
+    "business": {
+      "type": "object",
+      "required": [
+        "name",
+        "owner",
+        "phone",
+        "address",
+        "hours",
+        "resourceNoun",
+        "resources",
+        "categories",
+        "services"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "short": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "owner": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "First name the receptionist uses ('can I talk to Rozina')"
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Plain words: 'beauty spa', 'barbershop', 'nail salon'"
+        },
+        "website": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string",
+          "pattern": "^\\D*(1\\D*)?(\\d\\D*){10}$",
+          "description": "Public business phone, a full US number (10 digits, any formatting, optional leading 1). The checker in scripts/omni-brief.mjs is the authority."
+        },
+        "address": {
+          "type": "object",
+          "required": [
+            "line1",
+            "line2"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "line1": {
+              "type": "string"
+            },
+            "line2": {
+              "type": "string",
+              "description": "City, ST 00000"
+            }
+          }
+        },
+        "hours": {
+          "type": "object",
+          "required": [
+            "open",
+            "close",
+            "closedDays"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "open": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 23
+            },
+            "close": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 24
+            },
+            "closedDays": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6
+              },
+              "description": "0 = Sunday"
+            },
+            "label": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
+              "type": "string",
+              "description": "Anything the open/close pair cannot say (late Thursdays, by appointment Sundays)"
+            }
+          }
+        },
+        "parking": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "walkIns": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "facts": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "social": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "url"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "resourceNoun": {
+          "type": "string",
+          "description": "What gets booked: chair, room, bed, bay, table"
+        },
+        "resources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "staff": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "categories": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 4,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "label",
+              "uses"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "blurb": {
+                "type": "string"
+              },
+              "uses": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "services": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "required": [
+              "cat",
+              "name",
+              "mins",
+              "price"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "cat": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "mins": {
+                "type": "integer",
+                "minimum": 15,
+                "multipleOf": 15
+              },
+              "price": {
+                "type": "number",
+                "minimum": 0
+              },
+              "kw": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "extras": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "tab",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "tab": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "blurb": {
+                "type": "string"
+              },
+              "price": {
+                "type": "number"
+              },
+              "spoken": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "about": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 90,
+                  "description": "A specific heading about the owner or the story, not \"About us\" (e.g. \"Twenty years of short cuts in Madison\")"
+                },
+                "lede": {
+                  "type": "string",
+                  "maxLength": 240,
+                  "description": "One or two sentences in their voice: who they are, since when"
+                },
+                "body": {
+                  "type": "string",
+                  "maxLength": 900,
+                  "description": "Their real story from their own pages: training, years, what they are known for"
+                },
+                "years": {
+                  "type": "string",
+                  "maxLength": 40,
+                  "description": "e.g. \"Since 2004\" or \"20 years\", only if their pages say it"
+                }
+              }
+            }
+          ]
+        },
+        "place": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 90,
+                  "description": "A specific heading about their actual space, from what the photos and reviews show (e.g. \"Marble floors, stone walls, a team that knows your order\")"
+                },
+                "lede": {
+                  "type": "string",
+                  "maxLength": 240
+                }
+              }
+            }
+          ],
+          "description": "The place section above their space photos (needs 3 or more space photos)"
+        },
+        "team": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "bio": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "years": {
+                "type": "string",
+                "maxLength": 40,
+                "description": "e.g. \"12 yrs\", only if stated"
+              },
+              "recommends": {
+                "type": "string",
+                "maxLength": 120,
+                "description": "Their signature service from the menu, only if their pages say it"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "copy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "headline": {
+              "type": "string",
+              "maxLength": 90,
+              "description": "May wrap its second half in <em>…</em>; no other markup"
+            },
+            "tagline": {
+              "type": "string",
+              "maxLength": 140
+            },
+            "heroAlt": {
+              "type": "string",
+              "maxLength": 120
+            }
+          }
+        },
+        "brand": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vibe": {
+              "enum": [
+                "warm",
+                "luxe",
+                "modern",
+                "bold",
+                "natural"
+              ]
+            },
+            "accent": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "colorsSeen": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "logoSeen": {
+              "type": "string",
+              "description": "Where the logo is (site header, Instagram avatar)"
+            }
+          }
+        }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "required": [
+          "use"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "File name the rep attached or saved, if any"
+          },
+          "url": {
+            "type": "string",
+            "description": "A direct link to the picture or video file (from their website, Google listing or social)"
+          },
+          "use": {
+            "enum": [
+              "logo",
+              "space",
+              "gallery",
+              "team",
+              "owner",
+              "product",
+              "about",
+              "video"
+            ],
+            "description": "What the picture is for; video is a link to a video file (mp4) of the business to loop on the site"
+          },
+          "people": {
+            "type": "boolean",
+            "description": "Shows a person; needs the owner's sign-off before the link goes out"
+          },
+          "caption": {
+            "type": "string",
+            "maxLength": 140
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "what",
+          "where"
+        ],
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "where": {
+            "type": "string",
+            "description": "URL, or 'owner on the phone', or 'rep visited'"
+          },
+          "seen": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notChecked": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

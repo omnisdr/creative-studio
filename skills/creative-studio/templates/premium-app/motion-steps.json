@@ -1,0 +1,16 @@
+[
+	{ "label": "hover-button", "watch": [".page-head .btn"], "hover": ".page-head .btn", "win": 400 },
+	{ "label": "sidebar-collapse", "watch": [".side", ".page"], "click": ".rail-toggle", "win": 900 },
+	{ "label": "sidebar-expand", "watch": [".side", ".page"], "click": ".rail-toggle", "win": 900 },
+	{ "label": "submenu-open", "watch": [".nav-sub"], "click": ".nav-sub > summary", "win": 700 },
+	{ "label": "drawer-open", "watch": ["#custom"], "click": ".fab", "win": 900, "pair": "drawer", "phase": "enter" },
+	{ "label": "drawer-close", "watch": ["#custom"], "press": "Escape", "win": 900, "pair": "drawer", "phase": "exit" },
+	{ "label": "command-open", "watch": ["#cmd"], "click": ".search", "win": 700, "pair": "command", "phase": "enter" },
+	{ "label": "command-close", "watch": ["#cmd"], "press": "Escape", "win": 700, "pair": "command", "phase": "exit" },
+	{ "label": "menu-open", "watch": ["#notifs"], "click": "[popovertarget=notifs]", "win": 700, "pair": "menu", "phase": "enter" },
+	{ "label": "menu-close", "watch": ["#notifs"], "press": "Escape", "win": 700, "pair": "menu", "phase": "exit" },
+	{ "label": "chart-range-switch", "watch": ["#pipe-chart"], "click": "#pipeline .seg [data-value=\"w\"]", "win": 1600 },
+	{ "label": "chart-tooltip", "watch": ["#pipeline .chart-tip"], "sweep": "#pipe-chart", "win": 900 },
+	{ "label": "toast", "watch": ["#toast"], "click": ".page-head [data-msg=\"Export queued\"]", "win": 900 },
+	{ "label": "theme-swap", "watch": ["body", ".tile"], "click": ".topbar [data-action=\"toggle-theme\"]", "win": 900 }
+]

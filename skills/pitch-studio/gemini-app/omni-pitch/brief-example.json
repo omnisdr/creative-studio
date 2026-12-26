@@ -1,0 +1,73 @@
+{
+  "schema": "omni-brief/1",
+  "rep": { "name": "Sam Rep", "agency": "Your agency", "createdAt": "2026-12-14" },
+  "prospect": {
+    "contact": "Dana (owner)",
+    "stage": "called",
+    "meetingAt": "2026-12-18T14:00",
+    "pains": ["Misses calls while she is with a client", "Books by Instagram DM and loses track"],
+    "showFirst": "voice",
+    "notes": "Fictional example. Dana liked the idea of texts confirming bookings."
+  },
+  "pack": {
+    "site": true,
+    "voice": true,
+    "brandKit": true,
+    "ads": { "count": 1, "formats": ["1:1", "9:16"], "angle": "New clients: brow shape and tint, booked online in a minute" },
+    "promo": true,
+    "productShots": 0,
+    "layeredHero": false
+  },
+  "business": {
+    "name": "Linden Lane Studio",
+    "short": "Linden Lane",
+    "owner": "Dana",
+    "kind": "hair and brow studio",
+    "website": "https://linden-lane.example.com",
+    "phone": "(555) 010-0100",
+    "address": { "line1": "100 Example Street", "line2": "Springfield, ST 00000" },
+    "hours": { "open": 9, "close": 18, "closedDays": [0, 1], "note": "Open until 8pm on Thursdays" },
+    "parking": "Free lot behind the building.",
+    "walkIns": "Walk-ins are welcome when a chair is free.",
+    "facts": ["Gift cards are sold at the front desk."],
+    "social": [{ "label": "Instagram", "url": "https://www.instagram.com/" }],
+    "resourceNoun": "chair",
+    "resources": [
+      { "name": "Chair 1", "type": "hair", "staff": "Dana" },
+      { "name": "Chair 2", "type": "hair", "staff": "Alex" },
+      { "name": "Brow room", "type": "brow", "staff": "Jordan" }
+    ],
+    "categories": {
+      "hair": { "label": "Hair", "blurb": "Cut, colour, blowout", "uses": "hair" },
+      "brow": { "label": "Brows", "blurb": "Shape and tint", "uses": "brow" }
+    },
+    "services": [
+      { "cat": "hair", "name": "Cut and style", "mins": 60, "price": 60 },
+      { "cat": "hair", "name": "Root colour", "mins": 120, "price": 90 },
+      { "cat": "hair", "name": "Blowout", "mins": 45, "price": 40, "kw": ["blowout", "blow dry"] },
+      { "cat": "brow", "name": "Brow shape", "mins": 30, "price": 20 },
+      { "cat": "brow", "name": "Brow shape and tint", "mins": 45, "price": 35 }
+    ],
+    "extras": [{ "tab": "Retail", "name": "Take-home brow gel", "price": 18 }],
+    "about": null,
+    "team": [{ "name": "Dana", "role": "Owner, colourist" }, { "name": "Jordan", "role": "Brow artist" }],
+    "copy": {
+      "headline": "Hair and brows, <em>in one calm room.</em>",
+      "tagline": "Linden Lane Studio in Springfield. Book a chair in a minute.",
+      "heroAlt": "The studio floor in morning light"
+    },
+    "brand": { "vibe": "warm", "accent": "#c29a4b", "colorsSeen": ["cream walls", "brass fixtures"], "logoSeen": "site header" }
+  },
+  "photos": [
+    { "file": "logo.png", "use": "logo" },
+    { "file": "floor.jpg", "use": "space", "caption": "Main floor, two chairs" },
+    { "file": "dana.jpg", "use": "owner", "people": true }
+  ],
+  "sources": [
+    { "what": "hours, address, phone", "where": "https://linden-lane.example.com/visit", "seen": "2026-12-14" },
+    { "what": "menu and prices", "where": "https://linden-lane.example.com/menu", "seen": "2026-12-14" },
+    { "what": "team", "where": "owner on the phone", "seen": "2026-12-14" }
+  ],
+  "conflicts": ["Google lists closing at 5pm on Saturdays; the site says 6pm. Used the site."],
+  "notChecked": ["Whether Alex still works there (last Instagram tag is from June)"]
+}

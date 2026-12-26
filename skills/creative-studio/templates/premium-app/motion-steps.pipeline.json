@@ -1,0 +1,8 @@
+[
+	{ "label": "card-focus", "watch": ["#d1"], "click": "#d1", "win": 300 },
+	{ "label": "card-move", "watch": ["#d1"], "press": "Alt+ArrowRight", "win": 700 },
+	{ "label": "view-list", "watch": ["[data-panel=list]"], "click": "[data-panels] [data-value=\"list\"]", "win": 500 },
+	{ "label": "bulkbar-show", "watch": ["[data-bulkbar]"], "click": "tbody tr:nth-child(1) input", "win": 700 },
+	{ "label": "rowmenu-open", "watch": ["#row-menu"], "click": "tbody tr:nth-child(2) [popovertarget=row-menu]", "win": 700, "pair": "rowmenu", "phase": "enter" },
+	{ "label": "rowmenu-close", "watch": ["#row-menu"], "press": "Escape", "win": 700, "pair": "rowmenu", "phase": "exit" }
+]

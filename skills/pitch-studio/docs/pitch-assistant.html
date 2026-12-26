@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch assistant · Start here</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  :root{
+    --bg:#f6f2ea; --paper:#fffdf8; --ink:#1d1a16; --ink2:#5d564c; --line:#e6ded0; --gold:#a9772e; --gold-l:#d9b06a;
+    --chip:#f1e8d8; --shadow:0 1px 0 rgba(0,0,0,.03),0 12px 32px -18px rgba(60,40,10,.25);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+    --mono:"SF Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#13110e; --paper:#1b1814; --ink:#f3ece0; --ink2:#b3a998; --line:#2e2923; --gold:#d9b06a; --gold-l:#ecd3a2;
+      --chip:#2a241c; --shadow:0 1px 0 rgba(255,255,255,.03),0 18px 40px -24px rgba(0,0,0,.8); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:72px 28px 96px}
+  .crest{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .crest i{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 210deg,var(--gold),var(--gold-l),var(--gold));box-shadow:inset 0 0 0 5px var(--bg)}
+  h1{font:400 clamp(40px,6vw,64px)/1.04 var(--serif);letter-spacing:-.02em;margin:22px 0 14px}
+  h1 em{font-style:italic;color:var(--gold)}
+  .lede{font-size:19px;color:var(--ink2);max-width:620px;margin:0}
+  h2{font:400 30px/1.15 var(--serif);letter-spacing:-.01em;margin:72px 0 6px}
+  .sub{color:var(--ink2);margin:0 0 26px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+  .steps{display:grid;gap:14px;counter-reset:s;margin-top:40px}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 24px;align-items:start}
+  .step::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    font:400 20px/1 var(--serif);color:var(--gold);border:1px solid var(--line);background:var(--bg)}
+  .step b{display:block;font-weight:600;margin-bottom:2px}
+  .step p{margin:0;color:var(--ink2)}
+  kbd,code{font:500 14px/1 var(--mono);background:var(--chip);border-radius:7px;padding:4px 8px;color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  .make{padding:22px 22px 20px}
+  .make .k{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .make h3{font:400 22px/1.2 var(--serif);margin:10px 0 6px}
+  .make p{margin:0 0 14px;color:var(--ink2);font-size:15px}
+  .say{display:block;font:500 14px/1.45 var(--sans);background:var(--chip);border-radius:10px;padding:10px 12px;color:var(--ink)}
+  .say::before{content:"›  ";color:var(--gold)}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:26px 10px}
+  .flow .st{text-align:center;padding:0 10px;position:relative}
+  .flow .st:not(:last-child)::after{content:"";position:absolute;top:19px;left:calc(50% + 24px);right:calc(-50% + 24px);height:1px;background:var(--line)}
+  .flow .ic{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 10px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-size:16px;font-style:normal;color:var(--gold)}
+  .flow b{display:block;font-size:14px}
+  .flow small{display:block;color:var(--ink2);font-size:13px;line-height:1.4;margin-top:2px}
+  .phrases{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .tips{padding:8px 26px}
+  .tips li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+  .tips li:last-child{border:0}
+  .tips b{color:var(--ink);font-weight:600}
+  ul{list-style:none;margin:0;padding:0}
+  footer{margin-top:80px;color:var(--ink2);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+  @media (max-width:720px){ .flow{grid-template-columns:1fr;gap:16px} .flow .st{display:grid;grid-template-columns:38px 1fr;gap:14px;text-align:left}
+    .flow .ic{margin:0} .flow .st::after{display:none} .wrap{padding-top:48px} }
+  @media (prefers-reduced-motion:no-preference){
+    .card{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+    .make:hover{transform:translateY(-2px)}
+    h1,.lede{animation:rise .6s cubic-bezier(.2,.7,.2,1)} .lede{animation-delay:.05s}
+    @keyframes rise{from{transform:translateY(8px)}}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="crest"><i aria-hidden="true"></i>Pitch assistant</span>
+  <h1>Hi <span data-name>there</span>, pitch a demo <em>in one chat.</em></h1>
+  <p class="lede">Your Gemini app now has a pitch assistant. Tell it about a business and it does the research and writes the brief. <span data-reviewer>Your reviewer</span> turns that into the business's own demo site, and you show it on the call. Nothing to install, nothing to pay.</p>
+
+  <section class="steps" aria-label="Getting started">
+    <div class="card step"><div><b>Add the skill (once)</b><p>Open the email <i>"<span data-reviewer>Your reviewer</span> shared a skill with you"</i> on your computer and click <strong>Add skill</strong>. After that it's in your Gemini app everywhere, phone included.</p></div></div>
+    <div class="card step"><div><b>Connect your demos (once, on a computer)</b><p>First open the set-up link <span data-reviewer>your reviewer</span> texts you and turn on Face ID or fingerprint, a password, or both. Then go to gemini.google.com, open <strong>Settings</strong>, then <strong>Connected apps</strong>, then <strong>Add a custom app</strong>, paste <kbd>https://<span data-hub>your demos address</span>/mcp</kbd>, sign in when it asks and press <strong>Allow</strong>. Now Gemini can send briefs for you, on your phone too.</p></div></div>
+    <div class="card step"><div><b>Start a pitch</b><p>In any Gemini chat, say <kbd>new pitch for Bella's Nails in Franklin</kbd> or paste their website, Instagram or Google link.</p></div></div>
+    <div class="card step"><div><b>Answer a few quick questions</b><p>It shows you what it found and asks five or six short questions. Most of the time you just reply with a number.</p></div></div>
+    <div class="card step"><div><b>Build it</b><p>When Gemini says the brief is ready, say <kbd>build it</kbd> and OK it when Gemini asks. The first preview is designed for the business and ready in a few minutes. Gemini gives you a link to add the logo and two to four photos of the space from your phone (people in them is fine; they stay hidden until the owner says yes).</p></div></div>
+    <div class="card step"><div><b>Look at it and make it yours</b><p>Say <kbd>show me the build</kbd>. Open the link on your phone (only you can see it) and scroll the whole thing. Then just say what to change. The look is all yours: layout, fonts, colours, spacing, which photo goes where, the whole style. <kbd>black and gold, serif headings</kbd>, <kbd>hero photo full screen with the headline over it</kbd>, <kbd>swap the menu and the photos</kbd>, <kbd>brow tint is $40</kbd>, <kbd>undo that</kbd>. Refresh after a minute (a few for design changes). Keep going until it's right.</p></div></div>
+    <div class="card step"><div><b>Send it for the OK</b><p>Happy with it? Say <kbd>send it to <span data-reviewer>your reviewer</span></kbd>. Once it's approved the live link shows up on your demos page; ask <kbd>how are my demos?</kbd> any time.</p></div></div>
+    <div class="card step"><div><b>Your demos page</b><p>At <strong><span data-hub>your demos address</span></strong>: every brief you sent and where it is, every live demo with its link, a copy button and its phone video. Sign in with Face ID, fingerprint or your password, on any device.</p></div></div>
+    <div class="card step"><div><b>No connection? Email still works</b><p>If the app isn't connected, Gemini shows the brief instead: tap copy, paste it into an email to <strong><span data-intake>your reviewer</span></strong> with the photos, subject <i>Pitch brief: business name</i>. Replies come back in that thread.</p></div></div>
+  </section>
+
+  <h2>How a pitch goes</h2>
+  <p class="sub">About ten minutes of your time. The build happens on our side.</p>
+  <div class="card flow" role="list">
+    <div class="st" role="listitem"><i class="ic" aria-hidden="true">↗</i><div><b>Name a business</b><small>A link, or the name and town</small></div></div>
+    <div class="st" role="listitem"><i class="ic" aria-hidden="true">✦</i><div><b>Gemini researches</b><small>Menu, prices, hours, team, look</small></div></div>
+    <div class="st" role="listitem"><i class="ic" aria-hidden="true">✉︎</i><div><b>You build it</b><small>Then shape it by just saying what to change</small></div></div>
+    <div class="st" role="listitem"><i class="ic" aria-hidden="true">◐</i><div><b>One last OK</b><small>Your reviewer approves; the link goes live</small></div></div>
+    <div class="st" role="listitem"><i class="ic" aria-hidden="true">✓</i><div><b>You show the owner</b><small>Their own site, booking and receptionist</small></div></div>
+  </div>
+
+  <h2>What you can ask for</h2>
+  <p class="sub">Every pitch gets the demo. Add the rest when it helps.</p>
+  <div class="grid">
+    <article class="card make"><span class="k">Always</span><h3>Their own demo site</h3><p>Their real menu and hours, online booking, an AI receptionist you can call, and the owner's calendar where bookings land.</p><span class="say">new pitch for Linden Lane Studio</span></article>
+    <article class="card make"><span class="k">Extra</span><h3>An ad in every size</h3><p>One ad for their feed and stories, in their colours, with their real offer. Made by hand, so it comes a little after the demo.</p><span class="say">add an ad for new clients</span></article>
+    <article class="card make"><span class="k">Included</span><h3>A short video</h3><p>A 20-second phone-size video of their demo: someone books, and it lands on the owner's calendar. It's on your demos page, ready to text.</p><span class="say">add the video too</span></article>
+    <article class="card make"><span class="k">You</span><h3>Design it your way</h3><p>Full control of the look: layout, fonts, colours, photos, spacing, style. Say it in plain words and a designer agent rebuilds it in a few minutes. Booking and the receptionist keep working.</p><span class="say">make it dark and editorial</span></article>
+  </div>
+
+  <h2>Things you can say</h2>
+  <p class="sub">Any wording works.</p>
+  <div class="phrases">
+    <span class="say">new pitch for … in …</span>
+    <span class="say">they said they miss calls when they're busy</span>
+    <span class="say">build it</span>
+    <span class="say">show me the build</span>
+    <span class="say">make the headline about walk-ins</span>
+    <span class="say">send it to <span data-reviewer>your reviewer</span></span>
+    <span class="say">how are my demos?</span>
+  </div>
+
+  <h2>Good to know</h2>
+  <ul class="card tips">
+    <li><b>Real facts only.</b> If Gemini can't find a price or an hour, it leaves it out and tells you. That's on purpose: owners spot made-up details.</li>
+    <li><b>Can't open their site?</b> Paste their menu and hours into the chat, or attach a screenshot.</li>
+    <li><b>Nothing goes without your OK.</b> Gemini builds and sends only when you say so, and never messages an owner.</li>
+    <li><b>Pricing questions</b> go to <span data-reviewer>your reviewer</span>. The assistant won't quote prices, and you don't need to.</li>
+    <li><b>The demo is a sample.</b> Sample prices, and nothing reaches the owner until <span data-reviewer>your reviewer</span> has checked it.</li>
+    <li><b>Links last 30 days.</b> Need one longer, or a change? Send the brief again for the same business; it updates the same demo and keeps the link.</li>
+  </ul>
+
+  <footer><span>Pitch assistant</span><span>Questions? Ask <span data-reviewer>your reviewer</span>.</span></footer>
+</main>
+<script>
+  // make-gemini-skill.mjs bakes the names in; ?name=…&reviewer=… also works.
+  const q = new URLSearchParams(location.search);
+  const clean = (s) => (s || "").replace(/[^A-Za-z .'-]/g, "").slice(0, 30).trim();
+  const name = clean(q.get("name")), reviewer = clean(q.get("reviewer"));
+  if (name) document.querySelectorAll("[data-name]").forEach((n) => (n.textContent = name));
+  if (reviewer) document.querySelectorAll("[data-reviewer]").forEach((n) => (n.textContent = reviewer));
+</script>
+</body>
+</html>

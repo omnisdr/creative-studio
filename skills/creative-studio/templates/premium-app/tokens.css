@@ -1,0 +1,232 @@
+/* premium-app tokens: the contract every brand overlay fills in.
+ * Names are stable; values are the neutral fallback from references/design-layer.md §3.
+ * A brand overrides values only, in brands/<brand>.local.css (gitignored) or brands/<brand>.css.
+ * Rules that never bend:
+ *   - --accent is a FILL. Text on it is always --text-on-accent. --accent-ink is for marks only (icons, ticks,
+ *     focus rings, selected borders, chart lines), never body or label text.
+ *   - Status colours never follow the brand.
+ *   - Every text/ground pair here holds 4.5:1; --border-control holds 3:1 (tests/validate-skill.mjs checks both themes).
+ */
+:root {
+	/* Surfaces */
+	--bg: #f5f3ef;
+	--bg-2: #ebe9e3;
+	--bg-glass: rgba(245, 243, 239, 0.85);
+	--surface: #ffffff;
+	--surface-glass: rgba(255, 255, 255, 0.72);
+	--surface-raised: #ffffff;
+	--surface-sunken: #ecebe6;
+	--sunk: rgba(10, 12, 11, 0.035);
+	--surface-inverse: #121413;
+
+	/* Text */
+	--text: #121413;
+	--text-muted: #4d4c4b;
+	--text-faint: #5f5e5c;
+	--text-inverse: #f5f3ef;
+	--text-on-accent: #0b1a0f;
+
+	/* Accent: fill only */
+	--accent: #a0fcb4;
+	--accent-hover: #7bff93;
+	--accent-ink: #166534;
+	--accent-soft: rgba(22, 101, 52, 0.09);
+
+	/* Lines */
+	--border: rgba(10, 12, 11, 0.075);
+	--border-2: rgba(10, 12, 11, 0.13);
+	--border-control: #85877f;
+	--focus-ring: #166534;
+
+	/* Status (text colour + soft fill) */
+	--warning: #8a5a00;
+	--warning-soft: rgba(214, 150, 20, 0.12);
+	--danger: #b42318;
+	--danger-soft: rgba(180, 35, 24, 0.08);
+	--info: #0e7490;
+	--info-soft: rgba(14, 116, 144, 0.09);
+	--success-soft: color-mix(in oklab, var(--accent) 45%, transparent);
+
+	/* Charts: categorical, in order; always label series */
+	--chart-1: #166534;
+	--chart-2: #22c55e;
+	--chart-3: #1d4ed8;
+	--chart-4: #93c5fd;
+	--chart-5: #854d0e;
+
+	/* Ambient light, derived from the brand fill */
+	--glow: color-mix(in oklab, var(--accent-hover) 34%, transparent);
+
+	/* Type */
+	--font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-display: var(--font-ui);
+	--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	--text-xs: 12px;
+	--text-sm: 13px;
+	--text-base: 14px;
+	--text-md: 16px;
+	--text-lg: 18px;
+	--text-xl: 22px;
+	--text-2xl: 28px;
+	--text-display: clamp(2.25rem, 1.25rem + 3.6vw, 4.5rem);
+	--weight-regular: 400;
+	--weight-medium: 500;
+	--weight-semibold: 600;
+
+	/* Space (4px base) */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-8: 32px;
+	--space-12: 48px;
+	--space-16: 64px;
+
+	/* Radius: one per nesting level */
+	--radius-sm: 6px;
+	--radius-md: 10px;
+	--radius-lg: 14px;
+	--radius-xl: 20px;
+	--radius-full: 9999px;
+
+	/* Elevation */
+	--shadow-sm: 0 1px 2px rgba(10, 12, 11, 0.04), 0 2px 8px -2px rgba(10, 12, 11, 0.05);
+	--shadow-md: 0 1px 2px rgba(10, 12, 11, 0.04), 0 8px 24px -8px rgba(10, 12, 11, 0.1), 0 24px 48px -24px rgba(10, 12, 11, 0.1);
+	--shadow-lg: 0 2px 6px rgba(10, 12, 11, 0.05), 0 20px 50px -12px rgba(10, 12, 11, 0.2);
+	--blur: 14px;
+
+	/* Layout */
+	--topbar-h: 60px;
+	--side-w: 248px;
+	--panel-w: 360px;
+	--gut: 32px;
+	--content-max: 1200px;
+	--reading-max: 68ch;
+	--tap-min: 44px;
+	--row-h: 44px;
+
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	--bg: #0a0c0b;
+	--bg-2: #0f1211;
+	--bg-glass: rgba(10, 12, 11, 0.85);
+	--surface: #131615;
+	--surface-glass: rgba(20, 24, 22, 0.62);
+	--surface-raised: #181c1a;
+	--surface-sunken: #101312;
+	--sunk: rgba(238, 242, 234, 0.03);
+	--surface-inverse: #edf1e9;
+	--text: #edf1e9;
+	--text-muted: #a6aea3;
+	--text-faint: #868e83;
+	--text-inverse: #121413;
+	--accent-ink: #86f59b;
+	--accent-soft: rgba(123, 255, 147, 0.09);
+	--border: rgba(238, 242, 234, 0.065);
+	--border-2: rgba(238, 242, 234, 0.12);
+	--border-control: #6b7568;
+	--focus-ring: #86f59b;
+	--warning: #f2b84b;
+	--warning-soft: rgba(242, 184, 75, 0.1);
+	--danger: #ff8a80;
+	--danger-soft: rgba(255, 120, 110, 0.1);
+	--info: #5ed3ee;
+	--info-soft: rgba(94, 211, 238, 0.09);
+	--success-soft: color-mix(in oklab, var(--accent) 22%, transparent);
+	--glow: color-mix(in oklab, var(--accent-hover) 16%, transparent);
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+	--shadow-md: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+	--shadow-lg: 0 24px 60px -16px rgba(0, 0, 0, 0.75);
+	color-scheme: dark;
+}
+
+@media (max-width: 899px) {
+	:root {
+		--gut: 16px;
+		--topbar-h: 56px;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	:root,
+	:root[data-theme="dark"] {
+		--surface-glass: var(--surface);
+		--bg-glass: var(--bg);
+		--blur: 0px;
+		--glow: transparent;
+	}
+}
+
+/* Tailwind v4 bridge: utilities read the same variables (bg-surface, text-muted, text-accent-ink ...).
+ * Only names that DIFFER from a contract token are mapped. Same-named tokens (--radius-*, --shadow-*,
+ * --font-mono) need no mapping: Tailwind's defaults live in @layer theme, so these unlayered values win.
+ * Never write `--x: var(--x)` here (a cycle makes the variable invalid). For the rest use arbitrary
+ * values: ease-(--ease-spring), duration-(--dur-move), font-(family-name:--font-display).
+ * Ignored by plain CSS builds; harmless without Tailwind. */
+@theme inline {
+	--color-bg: var(--bg);
+	--color-bg-2: var(--bg-2);
+	--color-surface: var(--surface);
+	--color-surface-raised: var(--surface-raised);
+	--color-surface-sunken: var(--surface-sunken);
+	--color-text: var(--text);
+	--color-muted: var(--text-muted);
+	--color-faint: var(--text-faint);
+	--color-accent: var(--accent);
+	--color-accent-hover: var(--accent-hover);
+	--color-accent-ink: var(--accent-ink);
+	--color-on-accent: var(--text-on-accent);
+	--color-border: var(--border);
+	--color-border-control: var(--border-control);
+	--color-danger: var(--danger);
+	--color-warning: var(--warning);
+	--color-info: var(--info);
+	--font-sans: var(--font-ui);
+}
+
+/* Design-system contract names (references/visual-language.md). Aliases and the few values the kit lacked,
+   so screens written to the visual language run on this kit unchanged. Brands override values only. */
+:root {
+  --radius-control: 8px;
+  --radius-overlay: 14px;
+  --table-row-h: 40px;
+  --table-row-h-compact: 32px;
+  --control-h: 32px;
+  --focus-width: 2px;
+  --text-reading: 15px;
+  --text-heading: 15px;
+  --motion-100: 100ms;
+  --motion-160: 160ms;
+  --motion-240: 240ms;
+  --motion-360: 360ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --elev-1: 0 1px 2px rgba(18, 22, 17, 0.06);
+  --elev-2: var(--shadow-md);
+  --elev-3: var(--shadow-lg);
+  --scrim: color-mix(in oklab, black 38%, transparent);
+  --fill-neutral: #e6e3da;
+  --fill-neutral-strong: #d9d6cc;
+  --shell-bg: #121511;
+  --shell-raised: #1e241d;
+  --shell-text: #edf1e9;
+  --shell-muted: #a6b0a2;
+  --shell-border: rgba(238, 242, 234, 0.1);
+  --draft-rule: var(--focus-ring);
+  --draft-bg: var(--surface-sunken, var(--surface));
+}
+:root[data-theme="dark"] {
+  --scrim: color-mix(in oklab, black 60%, transparent);
+  --fill-neutral: #1f251f;
+  --fill-neutral-strong: #2a312a;
+  --shell-bg: #1a201a;
+  --shell-raised: #283027;
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-160: 0ms; --motion-240: 0ms; --motion-360: 0ms; }
+}

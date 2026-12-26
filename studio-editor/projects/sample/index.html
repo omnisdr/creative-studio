@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sample</title>
+<script src="lib/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#FAF5F3;color:#1A1412;font-family:Georgia,serif}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden}
+.bg{position:absolute;inset:0;background:linear-gradient(135deg,#FAF5F3,#E6E4E8)}
+.eyebrow{position:absolute;left:140px;top:300px;font:28px Consolas,monospace;letter-spacing:6px;color:#8F4A3F}
+.title{position:absolute;left:140px;top:360px;width:1300px;font-size:120px;line-height:1.02;margin:0}
+.card{position:absolute;left:140px;top:700px;padding:28px 40px;border-radius:12px;background:#D79C91;color:#1A1412;font-size:44px}
+</style></head><body>
+<div data-hf-id="hf-q73j" id="root" data-composition-id="root" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+<div data-hf-id="hf-3ta4" id="bg" class="bg clip" data-start="0" data-duration="6" data-track-index="0"></div>
+<div data-hf-id="hf-55fz" id="eyebrow" class="eyebrow clip" data-start="0.3" data-duration="5.7" data-track-index="1">NORTHWIND STUDIO</div>
+<h1 data-hf-id="hf-wubz" id="title" class="title clip" data-start="0.6" data-duration="5.4" data-track-index="2">Every frame, editable.</h1>
+<div data-hf-id="hf-nxfz" id="card" class="card clip" data-start="2" data-duration="4" data-track-index="3">Watch the demo</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.from('#eyebrow',{opacity:0,y:12,duration:.5,ease:'power2.out'},.3);
+tl.from('#title',{opacity:0,y:30,duration:.7,ease:'power2.out'},.6);
+tl.from('#card',{opacity:0,scale:.9,duration:.5,ease:'back.out(2)'},2);
+tl.set({},{},6);
+window.__timelines=window.__timelines||{};window.__timelines['root']=tl;
+</script></body></html>

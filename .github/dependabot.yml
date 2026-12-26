@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /nano-banana-mcp
+    schedule: { interval: weekly }
+  - package-ecosystem: npm
+    directory: /studio-editor
+    schedule: { interval: weekly }
+    groups:
+      # The engine's packages only work together at one version.
+      hyperframes: { patterns: ["@hyperframes/*"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

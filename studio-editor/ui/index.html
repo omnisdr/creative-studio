@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Creative Studio Editor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/editor.css">
+<script src="/vendor/player.js"></script>
+</head><body>
+<header class="bar">
+  <strong class="brand">Creative Studio</strong>
+  <nav class="tabs" id="tabs" aria-label="Compositions"></nav>
+  <button id="commentBtn" class="toggle" aria-pressed="false" title="Point at something and say what to change (C)">Comment</button>
+  <button id="newScene" class="ghost" title="Add a scene to the end of the video">+ Scene</button>
+  <span class="spacer"></span>
+  <span class="status" id="status"><i class="dot"></i>connecting…</span>
+  <label class="switch" title="When on, agent edits wait for you to accept them"><input type="checkbox" id="review"><span>Review agent edits</span></label>
+  <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+  <button id="exportBtn" class="primary" title="Render to a video file">Export</button>
+</header>
+<main class="layout">
+  <aside class="bin" aria-label="Media">
+    <div class="paneHead"><h2>Media</h2><label class="ghost btnlike" title="Upload files">Upload<input type="file" id="fileIn" multiple hidden accept="image/*,audio/*,video/*,.woff2,.woff,.ttf,.otf"></label></div>
+    <div id="drop" class="drop">Drop images, video, audio or fonts here</div>
+    <div id="assets" class="assets"></div>
+    <p class="hint">Drag a file onto the timeline to place it.</p>
+  </aside>
+  <section class="stage">
+    <hyperframes-player id="player" src="/project/index.html" runtime-src="/vendor/hyperframe.runtime.iife.js" controls></hyperframes-player>
+    <div id="glass" class="glass" hidden></div>
+    <div id="pins" class="pins"></div>
+    <form id="note" class="note" hidden><label for="noteText" id="noteWhere"></label><textarea id="noteText" rows="3" placeholder="What would you change?"></textarea><div class="row2 end"><button type="button" class="ghost" id="noteNo">Cancel</button><button class="primary">Add comment</button></div></form>
+  </section>
+  <aside class="side" aria-label="Inspector">
+    <div class="seg" role="tablist"><button data-tab="props" class="on" role="tab">Properties</button><button data-tab="json" role="tab">JSON</button></div>
+    <div id="insp" class="pane"></div>
+    <div id="jsonPane" class="pane" hidden>
+      <pre id="elJson" class="code"></pre>
+      <label class="lbl" for="cmd">Run ops on this file</label>
+      <textarea id="cmd" rows="5" spellcheck="false" placeholder='{"type":"setText","target":"hf-…","value":"…"}'></textarea>
+      <div class="row2"><button id="run">Run</button><span id="cmdOut" class="muted small"></span></div>
+    </div>
+    <section id="comBox" hidden>
+      <h2>Comments <span id="comCount" class="badge">0</span></h2>
+      <div id="coms"></div>
+    </section>
+    <section id="propBox" hidden>
+      <h2>Agent proposals <span id="propCount" class="badge">0</span></h2>
+      <div id="props"></div>
+    </section>
+    <h2>Activity</h2>
+    <ol id="log" class="log"></ol>
+  </aside>
+  <section class="timeline" aria-label="Timeline">
+    <div class="tlbar">
+      <span class="tc" id="tc">00:00.00 / 00:00.00</span>
+      <span class="sep"></span>
+      <button id="splitBtn" title="Split selected clip at playhead (S)">Split</button>
+      <button id="delBtn" title="Delete (Del) · ripple delete (Shift+Del)">Delete</button>
+      <span class="spacer"></span>
+      <button id="beatBtn" class="toggle" aria-pressed="false" title="Show the music's beats and snap to them (B)">Beats</button>
+      <button id="snapBtn" class="toggle on" title="Snap to clip edges and playhead (N)">Snap</button>
+      <button id="zoomOut" title="Zoom out (-)">−</button><button id="zoomFit" title="Fit (Shift+Z)">Fit</button><button id="zoomIn" title="Zoom in (+)">+</button>
+      <button id="keysBtn" class="ghost" title="Keyboard shortcuts (?)">?</button>
+    </div>
+    <div class="scroller" id="scroller">
+      <div class="canvas" id="canvas">
+        <div class="ruler" id="ruler"></div>
+        <div class="tracks" id="tracks"></div>
+        <div class="newTrack" id="newTrack">Drop here for a new track</div>
+        <div class="guide" id="guide" hidden></div>
+        <div class="playhead" id="playhead"><i></i></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<dialog id="exportDlg">
+  <form method="dialog" class="dlg">
+    <h2>Export video</h2>
+    <div class="grid3">
+      <label>Format<select id="exFormat"><option value="mp4">MP4 (H.264)</option><option value="webm">WebM</option><option value="mov">MOV</option><option value="gif">GIF</option></select></label>
+      <label>Frame rate<select id="exFps"><option>24</option><option>25</option><option selected>30</option><option>60</option></select></label>
+      <label>Quality<select id="exQuality"><option value="draft">Draft (fast)</option><option value="standard" selected>Standard</option><option value="high">High</option></select></label>
+    </div>
+    <h3>Pre-export checks</h3>
+    <ul id="checks" class="checks"><li class="muted">Checking…</li></ul>
+    <h3>Recent renders</h3>
+    <ul id="renders" class="renders"></ul>
+    <div class="row2 end"><button value="cancel" class="ghost">Close</button><button id="exGo" value="go" class="primary">Start export</button></div>
+  </form>
+</dialog>
+<dialog id="keysDlg">
+  <form method="dialog" class="dlg keys">
+    <h2>Keyboard shortcuts</h2>
+    <dl>
+      <dt>Space · K</dt><dd>Play / pause</dd><dt>J · L</dt><dd>Back 1 s · play (again for 2×)</dd>
+      <dt>← →</dt><dd>One frame (Shift: 1 s)</dd><dt>Home · End</dt><dd>Start · end</dd>
+      <dt>S</dt><dd>Split selected clip at playhead</dd><dt>Del · Shift+Del</dt><dd>Delete · ripple delete</dd>
+      <dt>C</dt><dd>Comment: pause, then click on what you'd change</dd><dt>B</dt><dd>Show the music's beats</dd>
+      <dt>N</dt><dd>Snapping on/off (hold Alt while dragging to skip)</dd><dt>+ − · Shift+Z</dt><dd>Zoom · fit</dd>
+      <dt>Ctrl+wheel</dt><dd>Zoom around the pointer</dd><dt>Ctrl+Z · Ctrl+Shift+Z</dt><dd>Undo · redo</dd>
+      <dt>Esc</dt><dd>Deselect</dd>
+    </dl>
+    <div class="row2 end"><button class="primary">Done</button></div>
+  </form>
+</dialog>
+<script type="module" src="/editor.js"></script>
+</body></html>

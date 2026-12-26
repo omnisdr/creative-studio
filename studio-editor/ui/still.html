@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8"><title>Still</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}hyperframes-player{display:block;width:100vw;height:100vh}</style>
+<script src="/vendor/player.js"></script>
+<hyperframes-player id="p" src="/project/index.html" runtime-src="/vendor/hyperframe.runtime.iife.js"></hyperframes-player>
+<script>
+const p = document.getElementById('p'), ready = new Promise((ok) => { p.addEventListener('ready', ok, { once: true }); setTimeout(ok, 8000); });
+window.showAt = async (t) => {
+  await ready; p.seek(t); await document.fonts.ready;
+  await new Promise((ok) => setTimeout(ok, 350)); // videos and pictures inside need a moment to draw the new place
+};
+</script>

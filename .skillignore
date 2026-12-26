@@ -1,0 +1,27 @@
+# Install-time scanner & package exclusions for Agent Skills hosts.
+# Keeps installed runtime bundles focused on skills/.
+
+.env
+.env.*
+**/.env
+**/.env.*
+**/.usage.json
+*.pem
+*.key
+.git/
+.github/
+.claude/
+.agents/
+node_modules/
+**/node_modules/
+creative/
+**/*.local.md
+docs/
+tests/
+README.md
+CHANGELOG.md
+CONTRIBUTING.md
+SECURITY.md
+THIRD_PARTY_NOTICES.md
+.DS_Store
+Thumbs.db

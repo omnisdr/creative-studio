@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://{{host}}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{name}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{ogDescription}}">
+<meta property="og:url" content="https://{{host}}/">
+<meta property="og:image" content="https://{{host}}/{{ogImage}}">
+<meta property="og:image:secure_url" content="https://{{host}}/{{ogImage}}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ogImageAlt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{ogDescription}}">
+<meta name="twitter:image" content="https://{{host}}/{{ogImage}}">
+<meta name="theme-color" content="{{themeColor}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{{fontsHref}}" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v={{build}}">
+<link rel="stylesheet" href="omni.css?v={{build}}">
+<link rel="stylesheet" href="brand.css?v={{build}}">
+{{structured}}
+<!-- @design:head -->
+</head>
+<body class="{{bodyClass}}">
+<!-- @design:site  Everything from here to /@design:site is the client site's look; a demo's design/site.html replaces it. -->
+<a class="skip" href="#menu">Skip to services</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="pill" id="top">
+  <a class="mark" href="#top" aria-label="{{name}}, top of page"><i class="crest-sm" aria-hidden="true"></i><span>{{short}}</span></a>
+  <nav aria-label="Primary">
+    <a href="#menu">Services</a>
+    {{navPlace}}
+    {{navAbout}}
+    <a href="#visit">Visit</a>
+  </nav>
+  <div class="pill-cta">
+    {{callPill}}
+    <button class="btn btn-accent" data-book>Book</button>
+  </div>
+</header>
+
+<main>
+<!-- @site:hero  Desktop plate + mobile-only 9:16 plate (workflow 09, step 4). Logo sits above the copy. -->
+<section class="hero" aria-label="Welcome">
+  <div class="plate">{{heroPicture}}</div>
+  <div class="veil"></div>
+  <div class="hero-copy">
+    <div class="crest" role="img" aria-label="{{name}} logo"></div>
+    <h1>{{headline}}</h1>
+    <p class="sub">{{tagline}}</p>
+    <div class="hero-actions">
+      <button class="btn btn-accent btn-lg" data-book>Book online</button>
+      {{callLarge}}
+    </div>
+  </div>
+</section>
+
+<!-- @site:menu  Tabs and rows render from business.json; one tab per category, extras get their own tab. -->
+<section class="ground menu" id="menu">
+  <div class="menu-grid{{menuGridClass}}">
+    {{gallery}}
+    <div class="menu-body">
+      <h2 class="reveal">{{menuTitle}}</h2>
+      <div class="tabs" role="tablist" id="svcTabs"></div>
+      <div class="list" id="svcMenu"></div>
+      <p class="fine">{{menuNote}}</p>
+    </div>
+  </div>
+</section>
+
+{{placeSection}}
+
+{{aboutSection}}
+
+<!-- @site:visit  Map sits in the left column above the booking call to action; facts on the right. -->
+<section class="close" id="visit">
+  <div class="close-grid">
+    <div class="reveal">
+      <div class="map">
+        <iframe title="Map to {{name}}, {{addressInline}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q={{mapQ}}&amp;z=16&amp;output=embed"></iframe>
+      </div>
+      <h2>Reserve your {{noun}}.</h2>
+      <p class="sub">Pick a service, pick a time. Under a minute.</p>
+      <div class="hero-actions">
+        <button class="btn btn-accent btn-lg" data-book>Book online</button>
+        {{callLarge}}
+      </div>
+    </div>
+    <dl class="info reveal">
+      {{infoList}}
+    </dl>
+  </div>
+  <footer>
+    <i class="crest-sm lg" aria-hidden="true"></i>
+    <p>© {{name}}. Concept preview by {{agency}}. Sample menu and prices, not the live site.</p>
+  </footer>
+</section>
+</main>
+<!-- /@design:site -->
+
+<!-- @kit:booking  Do not restyle per client beyond brand.css; the funnel is the reusable piece. -->
+<dialog id="bookDlg" class="dlg" aria-labelledby="bookTitle">
+  <div class="dlg-head">
+    <div><p class="step" id="bookStep">Step 1 of 4</p><h2 id="bookTitle">Choose your service</h2></div>
+    <button class="x" data-close aria-label="Close booking"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="prog"><i id="bookProg"></i></div>
+  <div class="dlg-body" id="bookBody"></div>
+  <div class="dlg-foot">
+    <button class="btn btn-line-d" id="bookBack" hidden>Back</button>
+    <div class="sum" id="bookSum" aria-live="polite"></div>
+    <button class="btn btn-accent" id="bookNext">Continue</button>
+  </div>
+</dialog>
+
+<!-- @kit:call  Opened by the "Call now" buttons beside Book (callButtons in business.json) and from the Omni-App voice tab. -->
+<dialog id="callDlg" class="dlg call" aria-labelledby="callTitle">
+  <div class="call-top">
+    <div><p class="step" id="callState">Ready</p><h2 id="callTitle">{{short}} front desk</h2></div>
+    <button class="x light" data-close aria-label="Close call"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="call-stage">
+    <div class="orb big" id="orb" data-initial="{{initial}}"><span></span><span></span><span></span></div>
+    <p class="timer" id="callTimer">0:00</p>
+  </div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <form class="say" id="sayForm">
+    <input id="sayInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="Type instead of speaking…" aria-label="Type your message">
+    <button class="btn btn-glass" type="submit">Send</button>
+  </form>
+  <p class="fine call-notice" id="callNotice"></p>
+  <div class="call-actions">
+    <button class="btn btn-accent" id="callStart">Start call</button>
+    <button class="btn btn-glass" id="micBtn" hidden>Mute mic</button>
+    <button class="btn btn-end" id="callEnd" hidden>End call</button>
+  </div>
+  <p class="fine call-note" id="callNote"></p>
+</dialog>
+
+<!-- @kit:omni  The owner's side (lite CMS). Reversible: the bottom switch flips between the two views. -->
+<div class="omni" id="omni" hidden>
+  <aside class="o-side">
+    <div class="o-logo"><i class="crest-sm" aria-hidden="true"></i><span>Omni-App</span><small>{{name}}</small></div>
+    <nav id="oNav" aria-label="Omni-App">
+      <button data-tab="home" class="on">Today</button>
+      <button data-tab="cal">{{Noun}} calendar</button>
+      <button data-tab="calls">Call log</button>
+      <button data-tab="voice">Voice receptionist</button>
+    </nav>
+    <div class="o-foot">
+      <button class="o-link" id="oReset">Reset demo data</button>
+      <p>Demo data lives in this browser only.</p>
+    </div>
+  </aside>
+  <section class="o-main" id="oMain"></section>
+  <aside class="o-drawer" id="oDrawer" hidden></aside>
+</div>
+
+<div class="switch" role="group" aria-label="Preview mode">
+  <button id="swSite" class="on" aria-pressed="true">Client site</button>
+  <button id="swOmni" aria-pressed="false">Omni-App</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="business.js?v={{build}}"></script>
+<script src="store.js?v={{build}}"></script>
+<script src="rules.js?v={{build}}"></script>
+<script src="brain.js?v={{build}}"></script>
+<script src="app.js?v={{build}}"></script>
+<script src="omni.js?v={{build}}"></script>
+</body>
+</html>

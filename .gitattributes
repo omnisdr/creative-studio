@@ -1,0 +1,18 @@
+# Every text file ships with LF endings, including zips built on Windows with git archive.
+# Without this, setup-mac.sh arrives on a Mac with CRLF and bash fails on line 7.
+* text=auto eol=lf
+# Packed or bundled files: collapsed in diffs, left out of the language count.
+skills/creative-studio/mcp/*.mjs linguist-generated=true -diff
+skills/pitch-studio/scripts/lib/vendor-*.mjs linguist-vendored=true -diff
+skills/creative-studio/vendor/** linguist-vendored=true
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.mp4 binary
+*.mp3 binary
+*.wav binary
+*.woff2 binary
+*.zip binary
+*.tgz binary

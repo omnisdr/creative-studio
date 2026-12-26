@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox · Premium app kit</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="app.css">
+<!-- boot.js sets theme/chrome/density/sidebar before paint and loads ?brand=<name> from brands/ -->
+<script src="boot.js"></script>
+</head>
+<body class="aurora">
+<script src="icons.js"></script>
+<a class="sr-only" href="#content">Skip to content</a>
+<div class="shell">
+	<!-- @shell:side -->
+	<aside class="side" aria-label="Main">
+		<a class="brand" href="components.html">
+			<span class="brand-mark"><svg class="i"><use href="#i-spark"/></svg></span>
+			<span class="brand-name">Relay <small>Sales workspace</small></span>
+		</a>
+		<nav class="nav-group nav-primary" aria-label="Primary">
+			<span class="nav-label">Workspace</span>
+			<a class="nav-link" href="components.html" data-page="overview" title="Overview"><svg class="i"><use href="#i-grid"/></svg><span class="nav-text">Overview</span></a>
+			<a class="nav-link" href="inbox.html" data-page="inbox" title="Inbox" aria-current="page"><svg class="i"><use href="#i-inbox"/></svg><span class="nav-text">Inbox</span></a>
+			<a class="nav-link" href="pipeline.html" data-page="pipeline" title="Pipeline"><svg class="i"><use href="#i-columns"/></svg><span class="nav-text">Pipeline</span></a>
+			<a class="nav-link" href="calendar.html" data-page="calendar" title="Calendar"><svg class="i"><use href="#i-calendar"/></svg><span class="nav-text">Calendar</span></a>
+			<a class="nav-link" href="profile.html" data-page="profile" title="Profile"><svg class="i"><use href="#i-user"/></svg><span class="nav-text">Profile</span></a>
+		</nav>
+		<nav class="nav-group" aria-label="Insights">
+			<span class="nav-label">Insights</span>
+			<details class="nav-sub">
+				<summary title="Reports"><svg class="i"><use href="#i-chart"/></svg><span class="nav-text">Reports</span><svg class="i-sm chev"><use href="#i-chev-r"/></svg></summary>
+				<div class="nav-sub-list">
+					<a class="nav-link" href="components.html#pipeline">Pipeline</a>
+					<a class="nav-link" href="components.html#channels">Channels</a>
+					<a class="nav-link" href="components.html#agents">Agent activity</a>
+				</div>
+			</details>
+			<a class="nav-link" href="#" title="Campaigns"><svg class="i"><use href="#i-target"/></svg><span class="nav-text">Campaigns</span></a>
+			<a class="nav-link" href="#" title="Automations"><svg class="i"><use href="#i-bolt"/></svg><span class="nav-text">Automations</span></a>
+		</nav>
+		<nav class="nav-group" aria-label="Account">
+			<span class="nav-label">Account</span>
+			<a class="nav-link" href="settings.html" data-page="settings" title="Settings"><svg class="i"><use href="#i-gear"/></svg><span class="nav-text">Settings</span></a>
+		</nav>
+		<div class="side-foot">
+			<div class="user-card">
+				<span class="avatar" data-presence="on">DK</span>
+				<span class="who"><b>Dana Kim</b><small>dana@example.com</small></span>
+			</div>
+		</div>
+	</aside>
+	<!-- /@shell:side -->
+
+	<div class="main">
+		<!-- @shell:top -->
+		<header class="topbar">
+			<button class="icon-btn rail-toggle" type="button" data-action="toggle-sidebar" aria-label="Collapse sidebar" title="Collapse sidebar"><svg class="i"><use href="#i-panel"/></svg></button>
+			<button class="search" type="button" commandfor="cmd" command="show-modal" aria-label="Search (Ctrl+K)">
+				<svg class="i"><use href="#i-search"/></svg><span class="label grow">Search leads, threads, pages</span><span class="kbd hide-sm">Ctrl K</span>
+			</button>
+			<nav class="top-links" aria-label="Shortcuts"><a href="components.html#leads">Leads</a><a href="#">Reports</a><a href="#">Help</a></nav>
+			<span class="grow"></span>
+			<button class="icon-btn" type="button" data-action="toggle-theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="i"><use href="#i-moon"/></svg></button>
+			<button class="icon-btn" type="button" popovertarget="notifs" aria-label="Notifications, 3 unread" title="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="count">3</span></button>
+			<button class="icon-btn hide-sm" type="button" commandfor="custom" command="show-modal" aria-label="Customize theme" title="Customize"><svg class="i"><use href="#i-layers"/></svg></button>
+			<span class="avatar" aria-hidden="true">DK</span>
+		</header>
+		<!-- /@shell:top -->
+
+		<main class="page" id="content">
+<!-- @page -->
+			<div class="page-head">
+				<div>
+					<h1>Inbox</h1>
+					<p>Every reply across SMS, email and social, with agent drafts held for you.</p>
+				</div>
+				<div class="actions"><span class="chip t-warn"><svg class="i-sm"><use href="#i-shield"/></svg>2 paused for review</span></div>
+			</div>
+			<section class="tile inbox" data-inbox aria-label="Conversations">
+				<div class="threads">
+					<div class="threads-head">
+						<label class="field"><svg class="i"><use href="#i-search"/></svg><input class="input" type="search" placeholder="Search conversations" aria-label="Search conversations" data-thread-search></label>
+						<div class="seg" role="tablist" id="thread-filter" aria-label="Filter conversations">
+							<button role="tab" aria-selected="true" data-value="all">All</button>
+							<button role="tab" aria-selected="false" data-value="you">Needs you</button>
+							<button role="tab" aria-selected="false" data-value="agent">Agent</button>
+							<button role="tab" aria-selected="false" data-value="done">Done</button>
+						</div>
+					</div>
+					<div class="thread-list">
+						<button class="thread" type="button" aria-current="true" data-state="you" data-name="Maya Ortiz" data-channel="SMS · Ortiz Floral" data-initials="MO"><span class="avatar lg" data-presence="on">MO</span><span class="txt"><span class="top"><b>Maya Ortiz</b><time>8m</time></span><span class="prev">Saturday works, what times do you have?</span></span></button>
+						<button class="thread" type="button" aria-current="false" data-state="agent" data-name="Sam Novak" data-channel="Email · Novak Auto Care" data-initials="SN"><span class="avatar lg">SN</span><span class="txt"><span class="top"><b>Sam Novak</b><time>12m</time></span><span class="prev typing">Agent is drafting a reply…</span></span></button>
+						<button class="thread" type="button" aria-current="false" data-state="you" data-name="Grace Liu" data-channel="Email · Liu Physio" data-initials="GL"><span class="avatar lg">GL</span><span class="txt"><span class="top"><b>Grace Liu</b><time>1h</time></span><span class="prev">What does it cost per month?</span></span></button>
+						<button class="thread" type="button" aria-current="false" data-state="done" data-name="Jordan Lee" data-channel="SMS · Lee Hardware" data-initials="JL"><span class="avatar lg" data-presence="on">JL</span><span class="txt"><span class="top"><b>Jordan Lee</b><time>1h</time></span><span class="prev">Tuesday 2:00 is booked. See you then.</span></span></button>
+						<button class="thread" type="button" aria-current="false" data-state="done" data-name="Ana Ruiz" data-channel="Social DM · Ruiz Studio" data-initials="AR"><span class="avatar lg">AR</span><span class="txt"><span class="top"><b>Ana Ruiz</b><time>1d</time></span><span class="prev">Perfect, thank you!</span></span></button>
+						<button class="thread" type="button" aria-current="false" data-state="agent" data-name="Tom Becker" data-channel="Maps · Becker Bakery" data-initials="TB"><span class="avatar lg">TB</span><span class="txt"><span class="top"><b>Tom Becker</b><time>1d</time></span><span class="prev">Agent sent first touch</span></span></button>
+					</div>
+				</div>
+				<div class="convo">
+					<div class="convo-head">
+						<button class="icon-btn back-btn" type="button" data-inbox-back aria-label="Back to conversations"><svg class="i"><use href="#i-chev-l"/></svg></button>
+						<span class="avatar lg" data-presence="on" data-lead-initials>MO</span>
+						<span class="txt"><b data-lead-name>Maya Ortiz</b><span data-lead-channel>SMS · Ortiz Floral</span></span>
+						<span class="grow"></span>
+						<button class="icon-btn" type="button" aria-label="Call"><svg class="i"><use href="#i-phone"/></svg></button>
+						<button class="icon-btn" type="button" aria-label="Video call"><svg class="i"><use href="#i-video"/></svg></button>
+						<button class="icon-btn" type="button" aria-label="More"><svg class="i"><use href="#i-more"/></svg></button>
+					</div>
+					<div class="msgs" aria-live="polite">
+						<span class="day-sep">Yesterday</span>
+						<div class="bubble out">Hi Maya, this is Dana from Relay. We help florists turn missed calls into booked consults. Worth a quick chat this week?<time>4:12 PM</time></div>
+						<div class="bubble">Maybe! We do miss a lot of calls on wedding weekends.<time>4:40 PM</time></div>
+						<div class="bubble out">That is exactly the gap. A 15-minute call is enough to see if it fits.<time>4:44 PM</time></div>
+						<span class="day-sep">Today</span>
+						<div class="bubble">Saturday works, what times do you have?<time>9:02 AM</time></div>
+						<div class="bubble draft-msg" id="inbox-draft">
+							<span class="who-line"><span class="status s-agent">Agent draft</span>Waiting for you to send</span>
+							<span class="draft-text">Great, I have 10:00 or 1:30 open on Saturday for a 15-minute call. Which suits the shop better?</span>
+							<span class="actions">
+								<button class="btn btn-primary btn-sm" type="button" data-approve="inbox-draft" data-msg="Sent to Maya"><svg class="i-sm"><use href="#i-send"/></svg>Approve and send</button>
+								<button class="btn btn-sm" type="button" data-edit-draft="inbox-draft">Edit</button>
+							</span>
+						</div>
+					</div>
+					<form class="composer" data-composer>
+						<button class="icon-btn" type="button" aria-label="Attach file"><svg class="i"><use href="#i-clip"/></svg></button>
+						<input class="input" type="text" placeholder="Write a reply" aria-label="Reply">
+						<button class="btn btn-primary" type="submit"><svg class="i"><use href="#i-send"/></svg><span class="hide-sm">Send</span></button>
+					</form>
+				</div>
+				<aside class="lead-panel" aria-label="Lead details">
+					<div class="center">
+						<span class="avatar-xl" style="margin-top:0;inline-size:72px;block-size:72px;font-size:22px" data-lead-initials>MO</span>
+						<b data-lead-name>Maya Ortiz</b>
+						<span class="status s-wait">Waiting on you</span>
+					</div>
+					<dl class="facts">
+						<div><dt>Business</dt><dd>Ortiz Floral</dd></div>
+						<div><dt>Source</dt><dd>Maps listing</dd></div>
+						<div><dt>Value</dt><dd class="num">$1,800</dd></div>
+						<div><dt>Quiet hours</dt><dd>9 PM to 8 AM</dd></div>
+						<div><dt>Consent</dt><dd>Replied first</dd></div>
+					</dl>
+					<div class="metric">
+						<div class="metric-top"><span class="lbl">Intent score</span><b class="num">82</b></div>
+						<div class="meter fill" role="meter" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Intent score"><span style="--v:82"></span></div>
+					</div>
+					<div class="actions"><span class="tag">Weddings</span><span class="tag">Weekend rush</span><span class="tag">Owner</span></div>
+					<a class="btn" href="calendar.html"><svg class="i"><use href="#i-calendar"/></svg>Book a call</a>
+				</aside>
+			</section>
+<!-- /@page -->
+		</main>
+		<footer class="foot"><span>© 2026 Relay</span><span>Agents draft · people send</span></footer>
+	</div>
+</div>
+
+<!-- @shell:overlays -->
+<div class="menu" id="notifs" popover aria-label="Notifications">
+	<div class="menu-head">
+		<h2>Notifications</h2><span class="tag" data-unread-count>3 new</span>
+		<span class="grow"></span>
+		<button class="btn btn-ghost btn-sm" type="button" data-action="mark-read">Mark all read</button>
+	</div>
+	<div style="padding:0 var(--space-4) var(--space-3)">
+		<div class="seg" role="tablist" id="notif-tabs" aria-label="Show">
+			<button role="tab" aria-selected="true" data-value="all">All</button>
+			<button role="tab" aria-selected="false" data-value="unread">Unread</button>
+		</div>
+	</div>
+	<div class="menu-list">
+		<div class="notif" data-unread><span class="avatar">MO</span><div class="txt"><b>Maya Ortiz replied</b><span>"Saturday works, what times?"</span><time>8 min ago</time></div></div>
+		<div class="notif" data-unread><span class="ichip"><svg class="i"><use href="#i-calendar"/></svg></span><div class="txt"><b>Call booked</b><span>Lee Hardware · Tue 2:00</span><time>40 min ago</time></div></div>
+		<div class="notif" data-unread><span class="ichip t-warn"><svg class="i"><use href="#i-shield"/></svg></span><div class="txt"><b>Thread paused for review</b><span>Pricing question from Grace Liu</span><time>1 h ago</time></div></div>
+		<div class="notif"><span class="ichip"><svg class="i"><use href="#i-trophy"/></svg></span><div class="txt"><b>Weekly goal reached</b><span>30 calls booked</span><time>Yesterday</time></div></div>
+	</div>
+	<div class="menu-foot"><a class="btn btn-ghost btn-sm" href="inbox.html">Open inbox</a></div>
+</div>
+
+<dialog class="drawer" id="custom" closedby="any" aria-labelledby="custom-h">
+	<div class="drawer-head">
+		<h2 id="custom-h">Customize</h2>
+		<button class="icon-btn" type="button" commandfor="custom" command="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+		<p>Saved on this device.</p>
+	</div>
+	<div class="drawer-body">
+		<fieldset class="opt-group" style="border:0;margin:0;padding:0">
+			<h3>LOOK</h3>
+			<div class="presets">
+				<label class="preset"><input type="radio" name="look" value="light"><span class="thumb" data-t="light"><i></i><i></i></span><b>Light</b><small>Sand ground</small></label>
+				<label class="preset"><input type="radio" name="look" value="dark"><span class="thumb" data-t="dark"><i></i><i></i></span><b>Dark</b><small>Graphite ground</small></label>
+				<label class="preset"><input type="radio" name="look" value="split"><span class="thumb" data-t="split"><i></i><i></i></span><b>Split</b><small>Dark sidebar</small></label>
+			</div>
+		</fieldset>
+		<div class="opt-group">
+			<h3>LAYOUT</h3>
+			<label class="toggle-row"><span>Compact density</span><input type="checkbox" name="density"></label>
+			<label class="toggle-row"><span>Icon-only sidebar</span><input type="checkbox" name="rail"></label>
+		</div>
+	</div>
+	<div class="drawer-foot"><button class="btn" type="button" data-action="reset-prefs">Reset to defaults</button></div>
+</dialog>
+
+<dialog class="cmd" id="cmd" closedby="any" aria-label="Command menu">
+	<input class="cmd-input" type="search" placeholder="Type a command or search" aria-label="Command">
+	<div class="cmd-list">
+		<a class="cmd-item" href="inbox.html">Open inbox<span class="kbd">G I</span></a>
+		<a class="cmd-item" href="calendar.html">Open calendar<span class="kbd">G C</span></a>
+		<button class="cmd-item" type="button" data-action="toggle-theme">Toggle dark mode<span class="kbd">T</span></button>
+		<button class="cmd-item" type="button" data-action="toggle-sidebar">Collapse sidebar<span class="kbd">[</span></button>
+	</div>
+</dialog>
+
+<ol class="toasts" id="toast" popover="manual" aria-label="Notifications"></ol>
+<button class="fab" type="button" commandfor="custom" command="show-modal" aria-label="Customize theme"><svg class="i"><use href="#i-gear"/></svg></button>
+<!-- /@shell:overlays -->
+<script src="app.js"></script>
+</body>
+</html>

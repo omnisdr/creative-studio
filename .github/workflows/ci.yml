@@ -1,0 +1,88 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Skills and server (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Install ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - name: Install ffmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install --quiet ffmpeg
+      - name: Install the browser helper, the way a user does
+        run: node skills/creative-studio/scripts/doctor.mjs --install browser
+      - name: What works here
+        run: node skills/creative-studio/scripts/doctor.mjs
+      - name: Install server dependencies
+        working-directory: nano-banana-mcp
+        run: npm ci
+      - name: Server tests (free)
+        working-directory: nano-banana-mcp
+        run: npm test
+      - name: The packed server matches its source, and works on its own
+        if: runner.os == 'Linux'
+        working-directory: nano-banana-mcp
+        run: npm run build:check && SERVER=packed npm test
+      - name: Skill tests (free)
+        run: node skills/creative-studio/tests/validate-skill.mjs
+
+  render:
+    name: Real renders (Chrome and ffmpeg)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm ci
+        working-directory: nano-banana-mcp
+      - run: node skills/creative-studio/scripts/doctor.mjs --install browser
+      - run: node skills/creative-studio/tests/validate-skill.mjs --render
+      - name: Demo site checks
+        run: node skills/pitch-studio/tests/test-demo.mjs
+
+  editor:
+    name: Studio editor
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm ci
+        working-directory: studio-editor
+      - run: npm test
+        working-directory: studio-editor
+      - name: Use it like a person, then export with sound
+        run: npm run test:e2e
+        working-directory: studio-editor

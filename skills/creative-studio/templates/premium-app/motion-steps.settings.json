@@ -1,0 +1,6 @@
+[
+	{ "label": "savebar-show", "watch": ["#savebar"], "click": "[name=weekend]", "win": 700 },
+	{ "label": "modal-open", "watch": ["#confirm-del"], "click": "[commandfor=confirm-del][command=show-modal]", "win": 700, "pair": "modal", "phase": "enter" },
+	{ "label": "modal-close", "watch": ["#confirm-del"], "press": "Escape", "win": 700, "pair": "modal", "phase": "exit" },
+	{ "label": "toast-stack", "watch": ["#toast"], "click": "#s-danger [data-msg=\"Memory cleared\"]", "win": 900 }
+]

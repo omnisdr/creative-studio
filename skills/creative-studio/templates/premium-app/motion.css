@@ -1,0 +1,147 @@
+/* premium-app motion: springs and reveals with no JS, compositor-only properties.
+ * Motion (motion.dev) owns React state/layout/exit animation; GSAP ScrollTrigger owns pins and scrubs.
+ * This file covers everything that needs neither. Reduced motion softens to opacity, never a 0ms kill.
+ */
+:root {
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+	/* Damped spring (zeta ~0.65, ~7% overshoot) sampled into linear(): presses, toggles, pop-ins. */
+	--ease-spring: linear(0, 0.0699, 0.2306, 0.4241, 0.612, 0.7726, 0.8964, 0.9826, 1.0357, 1.0623, 1.07, 1.0656, 1.0545, 1.041, 1.0278, 1.0164, 1.0076, 1.0015, 0.9976, 0.9957, 0.9951, 0.9954, 0.9961, 0.9971, 1);
+	--dur-press: 160ms;
+	--dur-move: 400ms;
+	--dur-pop: 220ms; /* menus, popovers, dialogs entering */
+	--dur-exit: 140ms; /* anything leaving: exits are faster than entrances */
+	--dur-reveal: 650ms;
+	--stagger: 50ms;
+}
+
+/* Press: every button and pressable card springs back. */
+.pressable {
+	transition: transform var(--dur-press) var(--ease-spring), background-color var(--dur-press) var(--ease-out), box-shadow var(--dur-press) var(--ease-out);
+}
+.pressable:active {
+	transform: scale(0.97);
+}
+
+/* Lift: interactive cards rise on hover (pointer devices only). */
+@media (hover: hover) {
+	.lift {
+		transition: transform var(--dur-move) var(--ease-spring), box-shadow var(--dur-move) var(--ease-out);
+	}
+	.lift:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-md);
+	}
+}
+
+/* Enter: content mounting into view. Stagger with style="--i: n". */
+@keyframes enter-rise {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+@keyframes enter-pop {
+	from {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+}
+@keyframes enter-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.enter {
+		animation: enter-rise var(--dur-reveal) var(--ease-expo) both;
+		animation-delay: calc(var(--i, 0) * var(--stagger));
+	}
+	.pop-in {
+		animation: enter-pop var(--dur-move) var(--ease-spring) both;
+	}
+	/* Scroll reveal for long pages (CSS scroll-driven; Baseline 2026). Declared after the shorthand. */
+	@supports (animation-timeline: view()) {
+		.reveal {
+			animation: enter-rise linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 40%;
+		}
+	}
+	/* Agent working: shimmer only while an agent acts. */
+	.agent-active {
+		background-image: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--accent) 35%, transparent) 50%, transparent 70%);
+		background-size: 220% 100%;
+		animation: agent-sheen 1.6s var(--ease-out) infinite;
+	}
+}
+@keyframes agent-sheen {
+	to {
+		background-position: -120% 0;
+	}
+}
+
+/* Reduced motion: spatial motion becomes a short crossfade; loops stop. */
+@media (prefers-reduced-motion: reduce) {
+	.enter,
+	.pop-in,
+	.reveal {
+		animation: enter-fade 150ms linear both;
+	}
+	.pressable,
+	.lift {
+		transition: background-color var(--dur-press) linear, box-shadow var(--dur-press) linear;
+	}
+	.pressable:active,
+	.lift:hover {
+		transform: none;
+	}
+}
+
+/* Native dialog and popover enter/exit with discrete transitions (no JS).
+ * Enter springs in; exit is shorter and plain (measured reference: menus 100ms, dialogs 200ms, sheets 500/300ms).
+ * The open state's transition runs on enter, the base state's on exit. */
+dialog,
+[popover] {
+	opacity: 0;
+	transform: translateY(4px) scale(0.97);
+	transition: opacity var(--dur-exit) var(--ease-out), transform var(--dur-exit) var(--ease-out), overlay var(--dur-exit) allow-discrete, display var(--dur-exit) allow-discrete;
+}
+dialog[open],
+[popover]:popover-open {
+	opacity: 1;
+	transform: none;
+	transition: opacity var(--dur-pop) var(--ease-out), transform var(--dur-pop) var(--ease-spring), overlay var(--dur-pop) allow-discrete, display var(--dur-pop) allow-discrete;
+}
+@starting-style {
+	dialog[open],
+	[popover]:popover-open {
+		opacity: 0;
+		transform: translateY(4px) scale(0.97);
+	}
+}
+dialog::backdrop {
+	background: color-mix(in oklab, var(--surface-inverse) 40%, transparent);
+	backdrop-filter: blur(4px);
+	opacity: 0;
+	transition: opacity var(--dur-exit) var(--ease-out), overlay var(--dur-exit) allow-discrete, display var(--dur-exit) allow-discrete;
+}
+dialog[open]::backdrop {
+	opacity: 1;
+	transition-duration: var(--dur-pop);
+}
+@starting-style {
+	dialog[open]::backdrop {
+		opacity: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	dialog,
+	[popover],
+	dialog[open],
+	[popover]:popover-open {
+		transition-property: opacity, overlay, display;
+	}
+}

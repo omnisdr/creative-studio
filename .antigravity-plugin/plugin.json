@@ -1,0 +1,12 @@
+{
+  "name": "creative-studio",
+  "version": "3.0.0",
+  "description": "Make product photos, ads, videos, websites and brand kits by describing what you want. Shows the price and asks before it spends anything.",
+  "author": {
+    "name": "omnisdr",
+    "url": "https://github.com/omnisdr"
+  },
+  "repository": "https://github.com/omnisdr/creative-studio",
+  "license": "MIT",
+  "skills": "./skills/"
+}

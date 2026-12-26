@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline · Premium app kit</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="app.css">
+<!-- boot.js sets theme/chrome/density/sidebar before paint and loads ?brand=<name> from brands/ -->
+<script src="boot.js"></script>
+</head>
+<body class="aurora">
+<script src="icons.js"></script>
+<a class="sr-only" href="#content">Skip to content</a>
+<div class="shell">
+	<!-- @shell:side -->
+	<aside class="side" aria-label="Main">
+		<a class="brand" href="components.html">
+			<span class="brand-mark"><svg class="i"><use href="#i-spark"/></svg></span>
+			<span class="brand-name">Relay <small>Sales workspace</small></span>
+		</a>
+		<nav class="nav-group nav-primary" aria-label="Primary">
+			<span class="nav-label">Workspace</span>
+			<a class="nav-link" href="components.html" data-page="overview" title="Overview"><svg class="i"><use href="#i-grid"/></svg><span class="nav-text">Overview</span></a>
+			<a class="nav-link" href="inbox.html" data-page="inbox" title="Inbox"><svg class="i"><use href="#i-inbox"/></svg><span class="nav-text">Inbox</span></a>
+			<a class="nav-link" href="pipeline.html" data-page="pipeline" title="Pipeline" aria-current="page"><svg class="i"><use href="#i-columns"/></svg><span class="nav-text">Pipeline</span></a>
+			<a class="nav-link" href="calendar.html" data-page="calendar" title="Calendar"><svg class="i"><use href="#i-calendar"/></svg><span class="nav-text">Calendar</span></a>
+			<a class="nav-link" href="profile.html" data-page="profile" title="Profile"><svg class="i"><use href="#i-user"/></svg><span class="nav-text">Profile</span></a>
+		</nav>
+		<nav class="nav-group" aria-label="Insights">
+			<span class="nav-label">Insights</span>
+			<details class="nav-sub">
+				<summary title="Reports"><svg class="i"><use href="#i-chart"/></svg><span class="nav-text">Reports</span><svg class="i-sm chev"><use href="#i-chev-r"/></svg></summary>
+				<div class="nav-sub-list">
+					<a class="nav-link" href="components.html#pipeline">Pipeline</a>
+					<a class="nav-link" href="components.html#channels">Channels</a>
+					<a class="nav-link" href="components.html#agents">Agent activity</a>
+				</div>
+			</details>
+			<a class="nav-link" href="#" title="Campaigns"><svg class="i"><use href="#i-target"/></svg><span class="nav-text">Campaigns</span></a>
+			<a class="nav-link" href="#" title="Automations"><svg class="i"><use href="#i-bolt"/></svg><span class="nav-text">Automations</span></a>
+		</nav>
+		<nav class="nav-group" aria-label="Account">
+			<span class="nav-label">Account</span>
+			<a class="nav-link" href="settings.html" data-page="settings" title="Settings"><svg class="i"><use href="#i-gear"/></svg><span class="nav-text">Settings</span></a>
+		</nav>
+		<div class="side-foot">
+			<div class="user-card">
+				<span class="avatar" data-presence="on">DK</span>
+				<span class="who"><b>Dana Kim</b><small>dana@example.com</small></span>
+			</div>
+		</div>
+	</aside>
+	<!-- /@shell:side -->
+
+	<div class="main">
+		<!-- @shell:top -->
+		<header class="topbar">
+			<button class="icon-btn rail-toggle" type="button" data-action="toggle-sidebar" aria-label="Collapse sidebar" title="Collapse sidebar"><svg class="i"><use href="#i-panel"/></svg></button>
+			<button class="search" type="button" commandfor="cmd" command="show-modal" aria-label="Search (Ctrl+K)">
+				<svg class="i"><use href="#i-search"/></svg><span class="label grow">Search leads, threads, pages</span><span class="kbd hide-sm">Ctrl K</span>
+			</button>
+			<nav class="top-links" aria-label="Shortcuts"><a href="components.html#leads">Leads</a><a href="#">Reports</a><a href="#">Help</a></nav>
+			<span class="grow"></span>
+			<button class="icon-btn" type="button" data-action="toggle-theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="i"><use href="#i-moon"/></svg></button>
+			<button class="icon-btn" type="button" popovertarget="notifs" aria-label="Notifications, 3 unread" title="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="count">3</span></button>
+			<button class="icon-btn hide-sm" type="button" commandfor="custom" command="show-modal" aria-label="Customize theme" title="Customize"><svg class="i"><use href="#i-layers"/></svg></button>
+			<span class="avatar" aria-hidden="true">DK</span>
+		</header>
+		<!-- /@shell:top -->
+
+		<main class="page" id="content">
+<!-- @page -->
+			<div class="page-head">
+				<div>
+					<h1>Pipeline</h1>
+					<p>Drag a deal to change its stage, or focus it and press Alt + Arrow.</p>
+				</div>
+				<div class="actions">
+					<div class="seg" role="tablist" aria-label="View" data-panels="pipe-panels">
+						<button role="tab" aria-selected="true" data-value="board">Board</button>
+						<button role="tab" aria-selected="false" data-value="list">List</button>
+					</div>
+					<button class="btn" type="button" data-action="refresh" data-target="pipe-panels" data-msg="Pipeline refreshed"><svg class="i"><use href="#i-clock"/></svg>Refresh</button>
+					<button class="btn btn-primary" type="button" data-action="toast" data-msg="Deal drafted"><svg class="i"><use href="#i-plus"/></svg>New deal</button>
+				</div>
+			</div>
+
+			<p class="sr-only" aria-live="polite" data-board-live></p>
+			<div class="page-panels" id="pipe-panels" aria-busy="false">
+				<div class="when-busy board" aria-hidden="true">
+					<div class="lane"><span class="skel w-40"></span><span class="skel h-lg w-80"></span><span class="skel h-lg w-80"></span></div>
+					<div class="lane"><span class="skel w-40"></span><span class="skel h-lg w-80"></span></div>
+					<div class="lane"><span class="skel w-40"></span><span class="skel h-lg w-80"></span><span class="skel h-lg w-80"></span></div>
+					<div class="lane"><span class="skel w-40"></span><span class="skel h-lg w-80"></span></div>
+				</div>
+				<section class="when-ready board" data-panel="board" data-board aria-label="Deals by stage">
+					<div class="lane" style="--c:var(--chart-3)">
+						<header class="lane-head"><h2>New</h2><span class="n"></span><span class="sum"></span></header>
+						<ol class="cards">
+							<li class="kcard" id="d1" draggable="true" tabindex="0" data-value="950" aria-roledescription="Draggable deal"><div class="top"><span class="avatar">PS</span><b>Shah Dental</b></div><div class="meta"><span class="status s-new">Website</span><span class="num">$950</span></div></li>
+							<li class="kcard" id="d2" draggable="true" tabindex="0" data-value="600" aria-roledescription="Draggable deal"><div class="top"><span class="avatar">TB</span><b>Becker Bakery</b></div><div class="meta"><span class="status s-new">Maps</span><span class="num">$600</span></div></li>
+							<li class="kcard" id="d3" draggable="true" tabindex="0" data-value="2400" aria-roledescription="Draggable deal"><div class="top"><span class="avatar">SN</span><b>Novak Auto Care</b></div><div class="meta"><span class="status s-agent agent-active">Agent drafting</span><span class="num">$2,400</span></div></li>
+						</ol>
+					</div>
+					<div class="lane" style="--c:var(--warning)">
+						<header class="lane-head"><h2>Waiting on you</h2><span class="n"></span><span class="sum"></span></header>
+						<ol class="cards">
+							<li class="kcard" id="d4" draggable="true" tabindex="0" data-value="1800" aria-roledescription="Draggable deal"><div class="top"><span class="avatar">MO</span><b>Ortiz Floral</b></div><div class="meta"><span class="status s-wait">Reply drafted</span><span class="num">$1,800</span></div></li>
+							<li class="kcard" id="d5" draggable="true" tabindex="0" data-value="1450" aria-roledescription="Draggable deal"><div class="top"><span class="avatar">GL</span><b>Liu Physio</b></div><div class="meta"><span class="status s-wait">Pricing question</span><span class="num">$1,450</span></div></li>
+						</ol>
+					</div>
+					<div class="lane" style="--c:var(--chart-1)">
+						<header class="lane-head"><h2>Call booked</h2><span class="n"></span><span class="sum"></span></header>
+						<ol class="cards">
+							<li class="kcard" id="d6" draggable="true" tabindex="0" data-value="3200" aria-roledescription="Draggable deal"><div class="top"><span class="avatar">JL</span><b>Lee Hardware</b></div><div class="meta"><span class="status s-won">Tue 2:00</span><span class="num">$3,200</span></div></li>
+							<li class="kcard" id="d7" draggable="true" tabindex="0" data-value="2750" aria-roledescription="Draggable deal"><div class="top"><span class="avatar">AR</span><b>Ruiz Studio</b></div><div class="meta"><span class="status s-won">Fri 10:30</span><span class="num">$2,750</span></div></li>
+						</ol>
+					</div>
+					<div class="lane" style="--c:var(--danger)">
+						<header class="lane-head"><h2>Closed out</h2><span class="n"></span><span class="sum"></span></header>
+						<ol class="cards">
+							<li class="kcard" id="d8" draggable="true" tabindex="0" data-value="1200" aria-roledescription="Draggable deal"><div class="top"><span class="avatar">BC</span><b>Carter Roofing</b></div><div class="meta"><span class="status s-lost">Opted out</span><span class="num">$1,200</span></div></li>
+						</ol>
+					</div>
+				</section>
+
+				<section class="when-ready tile" data-panel="list" data-table hidden aria-labelledby="deals-h">
+					<header class="tile-head"><h2 id="deals-h">Deals</h2><p class="tile-desc">Select rows to act on several at once</p></header>
+					<div class="tbl-tools">
+						<label class="field"><svg class="i"><use href="#i-search"/></svg><input class="input" type="search" placeholder="Search deals" aria-label="Search deals" data-table-search></label>
+					</div>
+					<div class="tbl-wrap">
+						<table>
+							<thead><tr>
+								<th style="inline-size:40px"><input type="checkbox" data-check-all aria-label="Select all on this page"></th>
+								<th data-key="name"><button class="sort" type="button">Deal<svg class="i-sm"><use href="#i-sort"/></svg></button></th>
+								<th>Stage</th>
+								<th data-key="value"><button class="sort" type="button">Value<svg class="i-sm"><use href="#i-sort"/></svg></button></th>
+								<th style="inline-size:48px"><span class="sr-only">Actions</span></th>
+							</tr></thead>
+							<tbody>
+								<tr data-status="new" data-name="Shah Dental" data-value="950"><td><input type="checkbox" aria-label="Select Shah Dental"></td><td>Shah Dental</td><td><span class="status s-new">New</span></td><td class="num">$950</td><td><button class="icon-btn" type="button" popovertarget="row-menu" aria-label="Actions for Shah Dental"><svg class="i"><use href="#i-more"/></svg></button></td></tr>
+								<tr data-status="wait" data-name="Ortiz Floral" data-value="1800"><td><input type="checkbox" aria-label="Select Ortiz Floral"></td><td>Ortiz Floral</td><td><span class="status s-wait">Waiting on you</span></td><td class="num">$1,800</td><td><button class="icon-btn" type="button" popovertarget="row-menu" aria-label="Actions for Ortiz Floral"><svg class="i"><use href="#i-more"/></svg></button></td></tr>
+								<tr data-status="won" data-name="Lee Hardware" data-value="3200"><td><input type="checkbox" aria-label="Select Lee Hardware"></td><td>Lee Hardware</td><td><span class="status s-won">Call booked</span></td><td class="num">$3,200</td><td><button class="icon-btn" type="button" popovertarget="row-menu" aria-label="Actions for Lee Hardware"><svg class="i"><use href="#i-more"/></svg></button></td></tr>
+								<tr data-status="lost" data-name="Carter Roofing" data-value="1200"><td><input type="checkbox" aria-label="Select Carter Roofing"></td><td>Carter Roofing</td><td><span class="status s-lost">Opted out</span></td><td class="num">$1,200</td><td><button class="icon-btn" type="button" popovertarget="row-menu" aria-label="Actions for Carter Roofing"><svg class="i"><use href="#i-more"/></svg></button></td></tr>
+							</tbody>
+						</table>
+						<div class="empty" data-empty hidden><svg class="i"><use href="#i-search"/></svg><h3>No deals match</h3><p>Try another name.</p></div>
+					</div>
+					<div class="bulkbar" data-bulkbar hidden role="toolbar" aria-label="Bulk actions">
+						<b data-bulk-count>0 selected</b>
+						<button class="btn btn-sm" type="button" data-action="toast" data-msg="Moved to Call booked">Move stage</button>
+						<button class="btn btn-sm" type="button" data-action="toast" data-msg="Assigned to Dana">Assign</button>
+						<button class="icon-btn" type="button" data-bulk-clear aria-label="Clear selection"><svg class="i"><use href="#i-x"/></svg></button>
+					</div>
+				</section>
+			</div>
+
+			<section class="tile" aria-labelledby="flow-h">
+				<header class="tile-head"><h2 id="flow-h">When a deal reaches Call booked</h2><p class="tile-desc">Agents draft every step; a person approves anything that sends.</p>
+					<div class="tile-action"><label class="toggle-row"><span class="muted">On</span><input class="switch" type="checkbox" role="switch" checked aria-label="Automation on"></label></div>
+				</header>
+				<ol class="flow">
+					<li><span class="ichip"><svg class="i"><use href="#i-bolt"/></svg></span><div class="txt"><b>Trigger</b><span>Deal moves to Call booked</span></div></li>
+					<li><span class="ichip"><svg class="i"><use href="#i-mail"/></svg></span><div class="txt"><b>Agent drafts a confirmation</b><span>Waits in the approval queue</span></div></li>
+					<li><span class="ichip t-warn"><svg class="i"><use href="#i-shield"/></svg></span><div class="txt"><b>You approve</b><span>Nothing sends without a person</span></div></li>
+					<li><span class="ichip"><svg class="i"><use href="#i-calendar"/></svg></span><div class="txt"><b>Reminder 2 hours before</b><span>Same approval rule</span></div></li>
+				</ol>
+			</section>
+<!-- /@page -->
+		</main>
+		<footer class="foot"><span>© 2026 Relay</span><span>Agents draft · people send</span></footer>
+	</div>
+</div>
+
+<!-- @shell:overlays -->
+<div class="menu" id="notifs" popover aria-label="Notifications">
+	<div class="menu-head">
+		<h2>Notifications</h2><span class="tag" data-unread-count>3 new</span>
+		<span class="grow"></span>
+		<button class="btn btn-ghost btn-sm" type="button" data-action="mark-read">Mark all read</button>
+	</div>
+	<div style="padding:0 var(--space-4) var(--space-3)">
+		<div class="seg" role="tablist" id="notif-tabs" aria-label="Show">
+			<button role="tab" aria-selected="true" data-value="all">All</button>
+			<button role="tab" aria-selected="false" data-value="unread">Unread</button>
+		</div>
+	</div>
+	<div class="menu-list">
+		<div class="notif" data-unread><span class="avatar">MO</span><div class="txt"><b>Maya Ortiz replied</b><span>"Saturday works, what times?"</span><time>8 min ago</time></div></div>
+		<div class="notif" data-unread><span class="ichip"><svg class="i"><use href="#i-calendar"/></svg></span><div class="txt"><b>Call booked</b><span>Lee Hardware · Tue 2:00</span><time>40 min ago</time></div></div>
+		<div class="notif" data-unread><span class="ichip t-warn"><svg class="i"><use href="#i-shield"/></svg></span><div class="txt"><b>Thread paused for review</b><span>Pricing question from Grace Liu</span><time>1 h ago</time></div></div>
+		<div class="notif"><span class="ichip"><svg class="i"><use href="#i-trophy"/></svg></span><div class="txt"><b>Weekly goal reached</b><span>30 calls booked</span><time>Yesterday</time></div></div>
+	</div>
+	<div class="menu-foot"><a class="btn btn-ghost btn-sm" href="inbox.html">Open inbox</a></div>
+</div>
+
+<dialog class="drawer" id="custom" closedby="any" aria-labelledby="custom-h">
+	<div class="drawer-head">
+		<h2 id="custom-h">Customize</h2>
+		<button class="icon-btn" type="button" commandfor="custom" command="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+		<p>Saved on this device.</p>
+	</div>
+	<div class="drawer-body">
+		<fieldset class="opt-group" style="border:0;margin:0;padding:0">
+			<h3>LOOK</h3>
+			<div class="presets">
+				<label class="preset"><input type="radio" name="look" value="light"><span class="thumb" data-t="light"><i></i><i></i></span><b>Light</b><small>Sand ground</small></label>
+				<label class="preset"><input type="radio" name="look" value="dark"><span class="thumb" data-t="dark"><i></i><i></i></span><b>Dark</b><small>Graphite ground</small></label>
+				<label class="preset"><input type="radio" name="look" value="split"><span class="thumb" data-t="split"><i></i><i></i></span><b>Split</b><small>Dark sidebar</small></label>
+			</div>
+		</fieldset>
+		<div class="opt-group">
+			<h3>LAYOUT</h3>
+			<label class="toggle-row"><span>Compact density</span><input type="checkbox" name="density"></label>
+			<label class="toggle-row"><span>Icon-only sidebar</span><input type="checkbox" name="rail"></label>
+		</div>
+	</div>
+	<div class="drawer-foot"><button class="btn" type="button" data-action="reset-prefs">Reset to defaults</button></div>
+</dialog>
+
+<dialog class="cmd" id="cmd" closedby="any" aria-label="Command menu">
+	<input class="cmd-input" type="search" placeholder="Type a command or search" aria-label="Command">
+	<div class="cmd-list">
+		<a class="cmd-item" href="inbox.html">Open inbox<span class="kbd">G I</span></a>
+		<a class="cmd-item" href="calendar.html">Open calendar<span class="kbd">G C</span></a>
+		<button class="cmd-item" type="button" data-action="toggle-theme">Toggle dark mode<span class="kbd">T</span></button>
+		<button class="cmd-item" type="button" data-action="toggle-sidebar">Collapse sidebar<span class="kbd">[</span></button>
+	</div>
+</dialog>
+
+<ol class="toasts" id="toast" popover="manual" aria-label="Notifications"></ol>
+<div class="menu row-menu" id="row-menu" popover aria-label="Row actions">
+	<button type="button" data-row-act="open"><svg class="i-sm"><use href="#i-arrow"/></svg>Open deal</button>
+	<button type="button" data-row-act="assign"><svg class="i-sm"><use href="#i-user"/></svg>Assign to me</button>
+	<hr>
+	<button type="button" class="danger" data-row-act="delete"><svg class="i-sm"><use href="#i-trash"/></svg>Remove</button>
+</div>
+<button class="fab" type="button" commandfor="custom" command="show-modal" aria-label="Customize theme"><svg class="i"><use href="#i-gear"/></svg></button>
+<!-- /@shell:overlays -->
+<script src="app.js"></script>
+</body>
+</html>

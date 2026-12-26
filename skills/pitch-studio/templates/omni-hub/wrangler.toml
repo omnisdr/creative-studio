@@ -1,0 +1,59 @@
+# Written by pitch-hub.mjs. One Worker, every live demo. Deploy through your own deploy lane, not by hand.
+name = "{{worker}}"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false   # Durable Object Workers do not support Preview URLs
+
+routes = [{ pattern = "{{host}}", custom_domain = true }]
+
+[ai]
+binding = "AI"
+
+# Spend: each demo stops its paid voice at its own budget (business.json budgetUsd, default 3) and every demo stops
+# when the hub's monthly pool (POOL_USD, all demos together) is spent. Past either, pages fall back to the free voice.
+[vars]
+POOL_USD = "{{poolUsd}}"
+HOST = "{{host}}"                      # passkeys are bound to this host (WebAuthn RP ID and origin)
+
+[[durable_objects.bindings]]
+name = "METER"
+class_name = "Meter"
+
+# Rep sign-in: passkeys, one-time challenges, used invites, sessions (src/access.js).
+[[durable_objects.bindings]]
+name = "ACCESS"
+class_name = "Access"
+
+# Briefs from the rep's Gemini app, their photos, and the OAuth records for Gemini's connection (src/inbox.js).
+[[durable_objects.bindings]]
+name = "INBOX"
+class_name = "Inbox"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Meter"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Access"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["Inbox"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+
+# Per-IP limit on the voice endpoints (Wrangler 4.36+). https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "{{limiterId}}"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
