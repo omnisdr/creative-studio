@@ -49,9 +49,10 @@ export async function wayOut(url, slow = false) {
   const u = new URL(url), proxy = u.protocol === "https:" ? proxyFor(u.hostname) : null; if (!slow && !proxy) return undefined;
   const id = `${slow}|${proxy?.href || ""}`; if (pools[id]) return pools[id];
   try {
-    const slot = Symbol.for("undici.globalDispatcher.1");
-    if (!globalThis[slot]) await fetch("data:,x");
-    const Pool = globalThis[slot]?.constructor; return Pool ? (pools[id] = new Pool({ ...(slow ? { headersTimeout: 0, bodyTimeout: 0 } : {}), ...(proxy ? { connect: tunnel(proxy) } : {}) })) : undefined;
+    // Node 26 keeps its pool under ".2" and leaves a wrapper under ".1" that ignores these options, so ".2" is asked first.
+    const real = () => globalThis[Symbol.for("undici.globalDispatcher.2")] || globalThis[Symbol.for("undici.globalDispatcher.1")];
+    if (!real()) await fetch("data:,x");
+    const Pool = real()?.constructor; return Pool ? (pools[id] = new Pool({ ...(slow ? { headersTimeout: 0, bodyTimeout: 0 } : {}), ...(proxy ? { connect: tunnel(proxy) } : {}) })) : undefined;
   } catch { return undefined; }
 }
 

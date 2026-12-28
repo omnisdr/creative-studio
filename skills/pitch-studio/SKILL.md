@@ -10,7 +10,7 @@ description: >
   creative-studio for those.
 license: MIT
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # Pitch Studio

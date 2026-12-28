@@ -12,7 +12,7 @@ description: >
 license: MIT
 compatibility: Node.js 22 or newer for the scripts. ffmpeg for video, Chrome for page checks, and a Google AI Studio key for generated media are optional.
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   sources: "nateherkai/scroll-craft (MIT), nateherkai/herk-edit-kit (MIT)"
 ---
 
@@ -36,7 +36,8 @@ Paths are relative to this folder (`<skill>`).
 1. **Look before asking.** `creative/*/job.md` ("continue", "change it" and a job's name all mean: pick up from that file), `BRAND.md`,
    `facts.json`, folders of photos or video, and anything attached. Say what you found in one line, and never ask for it again.
 2. **What works here:** `node scripts/doctor.mjs`. No key is fine: [standalone-mode](references/standalone-mode.md) does brand kits, pages, drawings
-   and ads from their own photos for nothing. Mention a missing tool only when this job needs it ([00-setup](workflows/00-setup.md)).
+   and ads from their own photos for nothing. When this job needs something that's missing, ask once and install it for them:
+   [00-setup, Missing tools](workflows/00-setup.md#missing-tools). `node` not found, or older than 22? Start at [No Node.js yet](workflows/00-setup.md#no-nodejs-yet).
 3. **If the goal isn't clear, ask:**
 
    > **Question:** "What would you like to walk away with today?" · **header:** `Goal`

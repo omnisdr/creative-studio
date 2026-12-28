@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.1.0 — 2026-12-28
+
+### New
+- **It sets itself up.** "Check my setup" finds what's missing (Node.js, ffmpeg, Chrome, the browser helper), says what each is for, and installs it after one yes. Where a computer
+  password is needed, it gives one line to paste instead. Windows, macOS, and Debian, Ubuntu, Fedora or Arch Linux. (`doctor.mjs --install all`, then `--yes`)
+
+### Fixed
+- **Node.js 26 behind an office or cloud proxy.** Paid steps ignored the proxy and failed. Node 26 is the version nodejs.org now recommends, so new installs were affected. CI now runs it as well as Node 22.
+- **Video on a Mac.** The setup check called Homebrew's standard ffmpeg "cut-down" and told people to install it again. It has everything needed.
+- ffmpeg from Homebrew is found by apps opened from the Dock, and Chrome in a Mac user's own Applications folder is found too.
+
 ## 3.0.0 — 2026-12-25
 
 Version 3 is written for people who run a business, not people who write code. It asks before it spends, shows before it builds, and checks its own work.

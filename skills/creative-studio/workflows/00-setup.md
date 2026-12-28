@@ -5,7 +5,13 @@ kits, pages, drawings, or ads made from their own photos, so never hold those up
 
 ## Intake
 
-Run `node <skill>/scripts/doctor.mjs` first and ask only about what this job is missing.
+Run `node <skill>/scripts/doctor.mjs` first and ask only about what this job is missing. If `node` isn't found, go to [No Node.js yet](#no-nodejs-yet).
+
+**Only when this job needs a tool that isn't there** · header `Install`
+> "To <cut your video> I need <ffmpeg, a free video tool>. It's free and comes from its official source. Shall I install it?"
+> - **Yes, install it (Recommended)**: "I'll do it and check it works"
+> - **Show me the command**: "You paste one line yourself"
+> - **Not now**: "I'll do the parts that work without it"
 
 **Only if they want new pictures, voice, music or AI video, and there is no key** · header `Google key`
 > "To make new pictures I use Google's image maker. You pay Google directly, usually a few cents a picture. Shall we set that up?"
@@ -40,9 +46,35 @@ Run `node <skill>/scripts/doctor.mjs` first and ask only about what this job is 
 3. **Test it, free:** `node <skill>/scripts/doctor.mjs --test-key`. It says in one sentence whether Google accepts it.
 4. **Offer a spending limit.** "Want me to work up to an amount without asking, say $5 a month? You can change it whenever." Yes →
    `node <skill>/scripts/spend.mjs budget --month 5 --words "<what they said>"`. No → you'll ask each time.
-5. **Pages and ad sizes** need Chrome and a small helper: `node <skill>/scripts/doctor.mjs --install browser`. Free, a few megabytes, in its own folder.
-6. **Video** needs ffmpeg. Give the one line doctor prints for their computer.
+5. **Pages and ad sizes** need Chrome and a small helper. **Video** needs ffmpeg. See [Missing tools](#missing-tools).
+6. **Check again** after any install: run doctor once more and go straight on with the job.
 7. **Another video service** (Kling, Seedance and others through Higgsfield or fal): only if they ask. Same places, `HF_KEY` as `id:secret`, or `FAL_KEY`.
+
+### Missing tools
+
+1. **See the plan, which installs nothing:** `node <skill>/scripts/doctor.mjs --install all`. Or name only what this job needs: `--install ffmpeg`, `--install chrome,browser`.
+2. **Ask once,** for everything this job needs: what it is, what it's for, that it's free. Use the app's question card if it has one, otherwise ask in the chat
+   and wait. "Yes", "go ahead" or "do it" is a yes; silence isn't. If the app then shows its own prompt for the command, tell them it's the same install.
+3. **Install:** the same command with `--yes`. Allow ten minutes, because downloads can be big. Windows may ask "Do you want to allow this app to make changes?": they click Yes.
+   It looks again afterwards and says "installed and found" only when that's true.
+4. **When doctor says they do it themselves,** the command may ask for the computer's password. Never ask for that password. Show the exact command from the plan in its own
+   code block and say where it goes: Mac: Cmd+Space, type Terminal, press Enter. Windows: Start, type PowerShell, press Enter. Linux: the Terminal app. Then
+   "paste it, press Enter, and tell me when it's done". The password doesn't show while they type.
+5. **Didn't work?** Offer the download page doctor names. After ffmpeg on Windows, restart the app once.
+
+### No Node.js yet
+
+The scripts and the image server need [Node.js](https://nodejs.org/en/download) 22 or newer, and doctor can't run without it. Check with `node --version`. Missing or older: ask
+with the `Install` card above, then:
+
+| Computer | Command |
+|---|---|
+| Windows | `winget install --id OpenJS.NodeJS.LTS -e --source winget --accept-package-agreements --accept-source-agreements` |
+| Mac with Homebrew (`brew --version` answers) | `brew install node` |
+| Mac without it, or if a command fails | The installer from nodejs.org/en/download: big green button, open the file, click through |
+| Ubuntu or Debian (they paste it: it asks for the password) | `curl -fsSL https://deb.nodesource.com/setup_lts.x \| sudo -E bash - && sudo apt-get install -y nodejs` |
+
+Then they **close and reopen the app**, so it finds Node, and say "check my setup". Can't install anything here? [standalone-mode](../references/standalone-mode.md) still works.
 
 ### Without the plugin
 
@@ -58,7 +90,8 @@ Check it with `npm test`. `HYPERFRAMES_BROWSER_PATH=<Chrome>` saves another brow
 
 ## Verify
 
-- [ ] `doctor.mjs` lists what this job needs under "Ready now"
+- [ ] `doctor.mjs`, run again after any install, lists what this job needs under "Ready now"
+- [ ] Nothing was installed without a yes, and nobody typed a computer password into the chat
 - [ ] `--test-key` says the key works
 - [ ] No key appears in the chat, in a project file, or in `git status`
 
@@ -70,7 +103,7 @@ A working key in the right place, a spending limit if they wanted one, and strai
 
 | What they see | What it is |
 |---|---|
-| The image tools aren't there | Restart the app. Still missing: `/mcp` shows whether `nano-banana` started |
+| The image tools aren't there | Check `node --version` first: no Node, no server. Then restart the app. Still missing: `/mcp` shows whether `nano-banana` started |
 | "No Google Gemini key yet" | It isn't where the tools look. Run doctor: it says where it looked |
 | "Google says this key isn't valid" | Part of it is missing, or it was deleted. Copy it again |
 | Refused, or "limit: 0" on the first picture | No billing on the key's project |

@@ -42,8 +42,8 @@ Then say what you need, in your own words:
 **You don't need a key to begin.** Brand kits, web pages, sound effects and ads from your own photos work straight away and cost nothing. When you want
 new pictures, voice, music or AI video, it walks you through getting a Google key.
 
-You'll need [Node.js](https://nodejs.org) 22 or newer. Ads and page checks also use Google Chrome, and video uses ffmpeg. Say **"check my setup"** and it
-looks for you, then offers to add what's missing. Using a different app? See [Other apps](#other-apps).
+Say **"check my setup"** and it looks at your computer, tells you what's missing, and offers to install it. You say yes, or it gives you one line to paste. It uses
+[Node.js](https://nodejs.org/en/download) 22 or newer for everything, Google Chrome for ads and page checks, and ffmpeg for video. All free. Using a different app? See [Other apps](#other-apps).
 
 ## What you can make
 
