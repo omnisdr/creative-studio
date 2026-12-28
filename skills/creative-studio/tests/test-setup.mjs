@@ -42,6 +42,12 @@ if (process.platform === "linux") await t("without --yes it only shows the plan;
   put("apt-get", "exit 1"); fs.rmSync(path.join(bin, "ffmpeg")); r = go("--yes"); assert.equal(r.status, 1); assert.match(r.stdout, /didn't work/); assert.ok(!/installed and found/.test(r.stdout));
 });
 
+if (process.platform === "darwin") await t("an app opened from the Dock still finds what Homebrew installed", async () => {
+  const brew = path.join(TMP, "brew"), { ffmpegBin } = await h.imp("scripts/lib/media.mjs"), keep = { PATH: process.env.PATH, HOMEBREW_PREFIX: process.env.HOMEBREW_PREFIX }; fs.mkdirSync(path.join(brew, "bin"), { recursive: true }); fs.writeFileSync(path.join(brew, "bin/ffmpeg"), "");
+  try { process.env.PATH = "/usr/bin:/bin"; process.env.HOMEBREW_PREFIX = brew; assert.equal(ffmpegBin(), path.join(brew, "bin/ffmpeg")); }
+  finally { for (const [k, v] of Object.entries(keep)) if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+});
+
 console.log("\n# newer Node versions");
 await t("special connections are built from Node's real pool, not the look-alike Node 26 leaves in the old place", async () => {
   const p = await H.wayOut("https://api.example.com/x", true); assert.ok(p, "no pool"); assert.ok(!/wrapper/i.test(p.constructor.name), p.constructor.name); assert.equal(typeof p.dispatch, "function");

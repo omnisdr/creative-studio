@@ -172,7 +172,7 @@ export function ffmpegBin(name = "ffmpeg") {
     } catch { /* not a winget install */ }
   }
   // Apps opened from the Mac's Dock don't see what Homebrew installed.
-  if (process.platform === "darwin" && !(process.env.PATH || "").split(":").some((d) => d && fs.existsSync(path.join(d, name)))) for (const d of ["/opt/homebrew/bin", "/usr/local/bin"]) if (fs.existsSync(path.join(d, name))) return path.join(d, name);
+  if (process.platform === "darwin" && !(process.env.PATH || "").split(":").some((d) => d && fs.existsSync(path.join(d, name)))) for (const d of process.env.HOMEBREW_PREFIX ? [path.join(process.env.HOMEBREW_PREFIX, "bin")] : ["/opt/homebrew/bin", "/usr/local/bin"]) if (fs.existsSync(path.join(d, name))) return path.join(d, name);
   return name;
 }
 

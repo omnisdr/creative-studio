@@ -259,7 +259,7 @@ await t("every script answers --help with its guide, not an error", () => {
 });
 await t("a missing ffmpeg is named, never blamed on the person's file", () => {
   const dir = path.join(TMP, "no-ffmpeg"), empty = path.join(dir, "bin"); fs.mkdirSync(empty, { recursive: true });
-  const env = { PATH: empty, HOME: dir, USERPROFILE: dir, SystemRoot: process.env.SystemRoot || "", CREATIVE_STUDIO_DATA: dir, GEMINI_API_KEY: "not-a-key" };
+  const env = { PATH: empty, HOMEBREW_PREFIX: dir, HOME: dir, USERPROFILE: dir, SystemRoot: process.env.SystemRoot || "", CREATIVE_STUDIO_DATA: dir, GEMINI_API_KEY: "not-a-key" };
   for (const f of ["film.mp4", "e.json", "s.json"]) fs.writeFileSync(path.join(dir, f), f === "s.json" ? '{"segments":[{"id":"A","at":0,"text":"Hi."}]}' : "[]");
   for (const a of [["film-check.mjs", "film.mp4"], ["beats.mjs", "film.mp4"], ["sfx.mjs", "add", "film.mp4", "--events", "e.json"], ["film-fix.mjs", "loud", "film.mp4"], ["transcribe.mjs", "film.mp4", "--dry-run"], ["remake-vo.mjs", "--script", "s.json", "--seg-dir", ".", "--out", "o.wav"]]) {
     const r = node([path.join(SKILL, "scripts", a[0]), ...a.slice(1)], { cwd: dir, env }), said = r.stdout + r.stderr;
