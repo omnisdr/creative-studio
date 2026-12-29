@@ -14,18 +14,19 @@ concurrency:
 
 jobs:
   verify:
-    name: Skills and server (${{ matrix.os }})
+    name: Skills and server (${{ matrix.os }}${{ matrix.node != '22' && format(', Node {0}', matrix.node) || '' }})
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
+        node: ["22", "26"]   # the oldest we support, and the one nodejs.org gives people today
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: ${{ matrix.node }}
       - name: Install ffmpeg (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -51,6 +52,31 @@ jobs:
         run: npm run build:check && SERVER=packed npm test
       - name: Skill tests (free)
         run: node skills/creative-studio/tests/validate-skill.mjs
+
+  clean:
+    name: Sets itself up (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, os: windows-latest }
+          - { name: Mac, os: macos-latest }
+          - { name: Linux, os: ubuntu-latest, container: "node:26-bookworm" }   # no ffmpeg, no Chrome
+    runs-on: ${{ matrix.os }}
+    container: ${{ matrix.container }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        if: "!matrix.container"
+        with:
+          node-version: "26"
+      - name: The plan, which installs nothing
+        run: node skills/creative-studio/scripts/doctor.mjs --install all
+      - name: After a yes
+        run: node skills/creative-studio/scripts/doctor.mjs --install all --yes
+      - name: Everything is really there
+        run: node skills/creative-studio/scripts/doctor.mjs --json > setup.json && node -e "const m=JSON.parse(require('fs').readFileSync('setup.json')).filter(r=>r.install&&!r.ok);if(m.length){console.log(m);process.exit(1)}console.log('ready')"
 
   render:
     name: Real renders (Chrome and ffmpeg)

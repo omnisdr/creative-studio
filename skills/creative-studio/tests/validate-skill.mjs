@@ -259,7 +259,7 @@ await t("every script answers --help with its guide, not an error", () => {
 });
 await t("a missing ffmpeg is named, never blamed on the person's file", () => {
   const dir = path.join(TMP, "no-ffmpeg"), empty = path.join(dir, "bin"); fs.mkdirSync(empty, { recursive: true });
-  const env = { PATH: empty, HOME: dir, USERPROFILE: dir, SystemRoot: process.env.SystemRoot || "", CREATIVE_STUDIO_DATA: dir, GEMINI_API_KEY: "not-a-key" };
+  const env = { PATH: empty, HOMEBREW_PREFIX: dir, HOME: dir, USERPROFILE: dir, SystemRoot: process.env.SystemRoot || "", CREATIVE_STUDIO_DATA: dir, GEMINI_API_KEY: "not-a-key" };
   for (const f of ["film.mp4", "e.json", "s.json"]) fs.writeFileSync(path.join(dir, f), f === "s.json" ? '{"segments":[{"id":"A","at":0,"text":"Hi."}]}' : "[]");
   for (const a of [["film-check.mjs", "film.mp4"], ["beats.mjs", "film.mp4"], ["sfx.mjs", "add", "film.mp4", "--events", "e.json"], ["film-fix.mjs", "loud", "film.mp4"], ["transcribe.mjs", "film.mp4", "--dry-run"], ["remake-vo.mjs", "--script", "s.json", "--seg-dir", ".", "--out", "o.wav"]]) {
     const r = node([path.join(SKILL, "scripts", a[0]), ...a.slice(1)], { cwd: dir, env }), said = r.stdout + r.stderr;
@@ -675,7 +675,7 @@ if (RENDER) {
   await t("ad-compose keeps a cut-out off the words and shows all of it, on the real pixels", async () => {
     const img = path.join(TMP, "cut.png"), out = path.join(TMP, "ads-cut"); fs.writeFileSync(img, rgbaPng(400, 400, (x, y) => (x > 100 && x < 300 && y > 60 && y < 340 ? [0, 200, 60, 255] : [0, 0, 0, 0])));
     const r = node([path.join(SKILL, "scripts/ad-compose.mjs"), "--image", img, "--headline", "Render test", "--sub", "One line under it", "--cta", "Go", "--bg", "#FFFFFF", "--ink", "#111111", "--accent", "#1133AA", "--accent-ink", "#FFFFFF", "--shadow", "none", "--out", out]); assert.equal(r.status, 0, r.stderr || r.stdout);
-    for (const f of fs.readdirSync(out).filter((n) => n.endsWith(".png"))) { const p = png.decodePng(fs.readFileSync(path.join(out, f))); let x0 = 1e9, x1 = 0, y0 = 1e9, y1 = 0, green = 0; for (let y = 0; y < p.height; y += 2) for (let x = 0; x < p.width; x += 2) { const i = (y * p.width + x) * p.channels; if (p.data[i + 1] > 180 && p.data[i] < 60) { green++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+    for (const f of fs.readdirSync(out).filter((n) => n.endsWith(".png"))) { const p = png.decodePng(fs.readFileSync(path.join(out, f))); let x0 = 1e9, x1 = 0, y0 = 1e9, y1 = 0, green = 0; for (let y = 0; y < p.height; y += 2) for (let x = 0; x < p.width; x += 2) { const i = (y * p.width + x) * p.channels; if (p.data[i + 1] > 180 && p.data[i] < 60 && p.data[i + 2] < 120) { green++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
       assert.ok(green / (((x1 - x0) / 2 + 1) * ((y1 - y0) / 2 + 1)) > 0.99, `${f}: something covers the picture`); assert.ok(Math.abs((x1 - x0) / (y1 - y0) - 199 / 279) < 0.03, `${f}: stretched or cropped`); assert.ok(x0 > 10 && y0 > 10 && x1 < p.width - 10 && y1 < p.height - 10); }
   });
   await t("ad-compose puts a busy photo beside the words, keeps the logo clear of it, and says so when the logo can't be seen", () => {
