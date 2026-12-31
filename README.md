@@ -158,6 +158,22 @@ ourselves yet. If you do, [tell us how it went](https://github.com/omnisdr/creat
 
 </details>
 <details>
+<summary><b>Can it make real things, on a 3D printer?</b></summary><br>
+
+Yes, with a separate add-on called **Print Studio**. Describe a part, or send a photo and a few measurements. It looks up real sizes, designs the part, and opens it in a
+3D view where you can turn it, cut it open, measure it, change its sizes and point at what's wrong. Then it checks the part for your printer.
+
+<img src="docs/media/print-workbench.webp" alt="A box and its lid in the 3D view, with boxes beside them for changing each size" width="100%">
+
+```text
+/plugin install print-studio@creative-studio
+```
+
+It designs and checks parts for any printer once you add that printer's limits. With a Bambu Lab A1 or A1 mini it can also start the print and look through the camera, and it asks
+you before every single print. Printing from the chat hasn't been tried on a real printer by us yet, so stay next to it the first time. [See how it works](skills/print-studio/SKILL.md)
+
+</details>
+<details>
 <summary><b>I sell websites to local businesses. Is there something for me?</b></summary><br>
 
 Yes, a separate add-on called **Pitch Studio**. It builds a working demo for a real prospect: their site with online booking, a receptionist they can call
@@ -179,14 +195,14 @@ and talk to, and the owner's own view behind it. Then it writes the ads and talk
 | **Cursor, VS Code, Codex, OpenCode, Windsurf** | `npx skills add omnisdr/creative-studio --skill creative-studio nano-banana-3 nano-banana-diagrams`, then [add the server](docs/DEVELOPERS.md#the-server-on-its-own) |
 | **Gemini CLI** | `gemini extensions install https://github.com/omnisdr/creative-studio` |
 | **Google Antigravity** | `agy plugin install https://github.com/omnisdr/creative-studio` |
-| **Several at once, from a clone** | `node scripts/install.mjs --agent all --scope global --with-mcp`. Add `--with-pitch` for Pitch Studio |
+| **Several at once, from a clone** | `node scripts/install.mjs --agent all --scope global --with-mcp`. Add `--with-pitch` for Pitch Studio or `--with-print` for Print Studio |
 | **A browser only** (Claude.ai, Google AI Studio) | Paste [this prompt](docs/AI-STUDIO-SYSTEM-PROMPT.md) into the project or system instructions |
 
 We've installed it from GitHub with Claude Code and with `npx skills add`. The Gemini CLI and Antigravity lines haven't been tried on a clean computer yet.
 
 ## For developers
 
-Agent skills, one MCP server with 18 tools, and small Node scripts. No Python, no build step, and nothing to `npm install` for the plugin.
+Agent skills, one MCP server with 18 tools, and small Node scripts. No build step, and nothing to `npm install` for the plugin. Only the 3D printing add-on uses Python, which it fetches by itself.
 
 - **Spending needs an approval.** A paid tool with no approval behind it returns the price and stops. The server and the scripts share one record, so two running at once can't both spend the last dollar.
 - **Fixes come with tests.** Text over the product, static at the end of speech, clicks between cuts: [each came from a real job](docs/DEVELOPERS.md#problems-it-already-ran-into).

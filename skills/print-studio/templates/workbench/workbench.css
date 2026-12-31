@@ -1,0 +1,38 @@
+:root { color-scheme: light dark; --bg: #eef1f3; --panel: #fff; --ink: #17212b; --soft: #55626f; --line: #d3dade; --main: #0b5c8a; --on-main: #fff; --bad: #b3261e; --good: #1c6b3c; }
+@media (prefers-color-scheme: dark) { :root { --bg: #14191e; --panel: #1c2329; --ink: #e8edf1; --soft: #a4b0bb; --line: #37424c; --main: #7cc4ee; --on-main: #06202f; --bad: #ff9d94; --good: #7fd6a0; } }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+[hidden] { display: none !important; }
+#stage { position: relative; min-height: 0; overflow: hidden; }
+#view { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#view.pick { cursor: crosshair; }
+#marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#marks span { position: absolute; transform: translate(-50%, -50%); background: var(--ink); color: var(--panel); font-size: 13px; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+#marks span.dot { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 2px solid var(--panel); background: var(--bad); }
+#tools { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; pointer-events: none; }
+.group { display: flex; pointer-events: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.group button { background: none; color: var(--ink); border-radius: 0; padding: 0 14px; font-weight: 500; }
+.group button + button { border-left: 1px solid var(--line); }
+.group button[aria-pressed="true"] { background: var(--main); color: var(--on-main); }
+#hint { position: absolute; left: 12px; bottom: 12px; margin: 0; padding: 4px 10px; background: var(--panel); border-radius: 6px; color: var(--soft); }
+aside { background: var(--panel); border-left: 1px solid var(--line); overflow: auto; display: flex; flex-direction: column; }
+aside > * { padding: 14px 18px; margin: 0; border-bottom: 1px solid var(--line); }
+h1 { font-size: 19px; margin: 0; overflow-wrap: anywhere; } h2 { font-size: 15px; margin: 0 0 8px; }
+header p, footer p { margin: 4px 0 0; color: var(--soft); }
+#error { color: var(--bad); white-space: pre-wrap; overflow-wrap: anywhere; }
+ul, ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+li { overflow-wrap: anywhere; } li.fix { color: var(--bad); } li.good { color: var(--good); } #notes li { color: var(--soft); } #notes b { color: var(--ink); }
+#sizes { display: grid; gap: 8px; }
+#sizes label { display: grid; grid-template-columns: 1fr 96px; gap: 10px; align-items: center; } #sizes label.wide { grid-template-columns: 1fr; gap: 2px; }
+#sizes small { display: block; color: var(--soft); font-size: 13px; }
+input, select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; width: 100%; min-width: 0; }
+input[type="range"] { padding: 0; min-height: 32px; accent-color: var(--main); } input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--main); }
+.row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; } .row label { flex: 0 0 84px; } .row.end { justify-content: flex-end; margin: 10px 0 0; } output { flex: 0 0 72px; text-align: right; font-variant-numeric: tabular-nums; }
+.tick { display: flex; gap: 10px; align-items: center; min-height: 32px; }
+button { font: inherit; font-weight: 600; min-height: 40px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--main); color: var(--on-main); cursor: pointer; }
+button.quiet { background: none; color: var(--ink); } button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; } .group button:focus-visible { outline-offset: -4px; outline-color: currentColor; } #view:focus-visible { outline-offset: -3px; }
+footer { margin-top: auto !important; border: 0; position: sticky; bottom: 0; background: var(--panel); } footer button { width: 100%; }
+dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); width: min(420px, 92vw); padding: 18px; } dialog::backdrop { background: rgb(0 0 0 / .4); } dialog label { display: block; margin-bottom: 8px; font-weight: 600; }
+@media (max-width: 760px) { body { grid-template-columns: 1fr; grid-template-rows: 55vh auto; height: auto; } #stage { height: 55vh; } aside { border-left: 0; border-top: 1px solid var(--line); overflow: visible; } .group button { padding: 0 10px; } }

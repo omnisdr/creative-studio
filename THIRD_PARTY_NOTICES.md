@@ -38,6 +38,17 @@ Packed into single files so nothing has to be installed. Each list names every p
 
 7. **playwright-core** (added to `~/.creative-studio` by `doctor.mjs --install browser`): Apache-2.0, https://github.com/microsoft/playwright.
 
+## Programs Print Studio starts (not included, not modified)
+
+Fetched from their own publishers when someone uses them. No code from them is in this repository.
+
+- **bambu-printer-mcp** 1.1.150 (GPL-2.0), the connection to a Bambu Lab printer: https://www.npmjs.com/package/bambu-printer-mcp
+- **build123d** 0.15.0 (Apache-2.0), CAD in Python: https://github.com/gumyr/build123d
+- **bpy** 5.3.1 (GPL-3.0), Blender as a Python package, by the Blender Foundation: https://pypi.org/project/bpy/
+- **uv** (MIT or Apache-2.0): https://github.com/astral-sh/uv. **OpenSCAD** (GPL-2.0), **OrcaSlicer** and **Bambu Studio** (AGPL-3.0): used when the person has them.
+
+Bambu Lab, Blender and the other names belong to their owners. This project isn't connected to them.
+
 ## Architectural & Design Inspirations
 
 This project references patterns, verification gates, and ergonomics pioneered by leading open-source AI agent skills and MCP servers:

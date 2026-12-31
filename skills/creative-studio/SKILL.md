@@ -12,7 +12,7 @@ description: >
 license: MIT
 compatibility: Node.js 22 or newer for the scripts. ffmpeg for video, Chrome for page checks, and a Google AI Studio key for generated media are optional.
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
   sources: "nateherkai/scroll-craft (MIT), nateherkai/herk-edit-kit (MIT)"
 ---
 
@@ -63,6 +63,7 @@ Paths are relative to this folder (`<skill>`).
 | Any website or app that isn't scroll-driven, "make mine look better", "make it feel like this site" | [08-web-ui](workflows/08-web-ui.md) | `scripts/craft-lint.mjs`, [ui-teardown](references/ui-teardown.md), `templates/premium-app/` |
 | Real moving footage made by AI, Veo, Kling, Higgsfield | [09-ai-video](workflows/09-ai-video.md) | `studio_video`, `scripts/video-gen.mjs` |
 | A demo site to win a client | the **pitch-studio** add-on | Not installed? Offer `/plugin install pitch-studio@creative-studio` |
+| Something 3D printed: a part, a case, a keyring with their logo | the **print-studio** add-on | Not installed? Offer `/plugin install print-studio@creative-studio` |
 | Exact wording for a picture | [nb3-prompts](prompts/nb3-prompts.md) | |
 
 **More than one thing?** Each step hands files to the next, so do them in this order:

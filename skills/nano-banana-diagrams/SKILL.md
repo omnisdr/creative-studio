@@ -3,7 +3,7 @@ name: nano-banana-diagrams
 description: Turn a real codebase, API flow, data pipeline or system design into a clean technical architecture diagram or printable learning card with Nano Banana 3 — editable layered SVG (live text you can fix by hand) or a raster PNG. Use for "diagram this repo", "architecture diagram", "sequence/OAuth flow picture", "learning card", "whiteboard of the system".
 argument-hint: 'architecture diagram of this repo | sequence flow SVG | printable learning card'
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
   depends: "The nano-banana image server that comes with Creative Studio. Price it with studio_estimate and get a yes first."
 ---
 

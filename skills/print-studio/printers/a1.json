@@ -1,0 +1,16 @@
+{
+  "name": "Bambu Lab A1",
+  "model": "a1",
+  "sliced_as": ["Bambu Lab A1"],
+  "checked": "2026-12-30",
+  "sources": ["https://wiki.bambulab.com/en/a1/manual/faq", "https://cdn.shopify.com/s/files/1/0635/8247/0318/files/A1_Spec_EN_1.pdf"],
+  "volume": [256, 256, 256],
+  "moving_bed": true,
+  "open_frame": true,
+  "nozzle": { "type": "stainless_steel", "mm": 0.4 },
+  "max_nozzle_c": 300,
+  "max_bed_c": 100,
+  "materials": ["PLA", "PETG", "TPU"],
+  "limits": { "wall": 1.2, "thinnest": 0.45, "floor": 0.8, "overhang": 45, "tall": 4, "bed_contact": 100 },
+  "gaps": { "press": 0.1, "snug": 0.2, "moving": 0.4 }
+}

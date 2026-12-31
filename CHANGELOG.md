@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.2.0 — 2026-12-30
+
+### New
+- **Print Studio, an add-on for 3D printing.** From an idea to a finished print: it looks up real sizes, designs the part, and helps you slice, print and watch it. (`/plugin install print-studio@creative-studio`)
+  - **A live 3D view.** Turn the part, cut it open, measure it, change its sizes, and point at what should change. It updates while the assistant works. (`part-studio.mjs`)
+  - **The right tool for the shape.** Exact parts in code (build123d), sculpted ones with Blender's engine, and OpenSCAD files. Nothing to install but uv. (`part-make.mjs`)
+  - **A check before slicing:** size, closed walls, thickness, steep undersides, loose pieces, standing up. (`part-check.mjs`)
+  - **Bambu Lab A1 and A1 mini.** Every print needs a yes for that exact file, once. Wrong printer, wrong nozzle, too much heat and nozzle-wearing plastics are refused. Tested against the printer program, not yet on a real printer.
+  - **It learns your printer.** Say a lid was 0.1 mm too tight, and later parts allow for it. (`printer.mjs fit`)
+
 ## 3.1.0 — 2026-12-28
 
 ### New

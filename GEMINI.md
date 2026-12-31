@@ -5,6 +5,7 @@ Photos, ads, videos and web pages for people who run a business. Start every cre
 - `skills/nano-banana-3/SKILL.md`: using the picture tools directly.
 - `skills/nano-banana-diagrams/SKILL.md`: diagrams of real code.
 - `skills/pitch-studio/SKILL.md`: demo sites for winning clients. Only when someone asks for that.
+- `skills/print-studio/SKILL.md`: designing and 3D printing parts. To let it print, add its `scripts/printer-server.mjs` to your MCP settings.
 
 The `nano-banana` server (`skills/creative-studio/mcp/server.mjs`, 18 tools) starts by itself. No key is needed for brand kits, pages, drawings or ads from the user's own photos.
 

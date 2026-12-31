@@ -2,7 +2,7 @@
 // Installer for Creative Studio skills + Nano Banana 3 MCP server.
 // Targets Claude Code, Google Antigravity, Google Gemini CLI, and other Agent-Skills IDEs.
 //
-//   node scripts/install.mjs [--agent claude|antigravity|gemini|ide|all] [--scope project|global] [--target <dir>] [--with-mcp] [--with-pitch] [--dry-run]
+//   node scripts/install.mjs [--agent claude|antigravity|gemini|ide|all] [--scope project|global] [--target <dir>] [--with-mcp] [--with-pitch] [--with-print] [--dry-run]
 
 import fs from "node:fs";
 import os from "node:os";
@@ -11,7 +11,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SKILL_NAMES = ["creative-studio", "nano-banana-3", "nano-banana-diagrams"];   // pitch-studio is for agencies: only with --with-pitch
+const SKILL_NAMES = ["creative-studio", "nano-banana-3", "nano-banana-diagrams"];   // the add-ons come only with --with-pitch and --with-print
 
 function parseArgs(argv) {
   const get = (n, d) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i + 1] : d; };
@@ -22,6 +22,7 @@ function parseArgs(argv) {
     target: path.resolve(get("target", process.cwd())),
     withMcp: has("with-mcp"),
     withPitch: has("with-pitch"),
+    withPrint: has("with-print"),
     dryRun: has("dry-run"),
     help: has("help") || argv.includes("-h"),
   };
@@ -78,7 +79,7 @@ function copyDir(src, dst) {
   }
 }
 
-function upsertJsonMcp(filePath, serverEntry, dryRun) {
+function upsertJsonMcp(filePath, serverEntry, dryRun, name = "nano-banana") {
   let cfg = {};
   if (fs.existsSync(filePath)) {
     const raw = fs.readFileSync(filePath, "utf8").trim();
@@ -86,9 +87,9 @@ function upsertJsonMcp(filePath, serverEntry, dryRun) {
   }
   cfg.mcpServers = cfg.mcpServers || {};
   // Keep what people set here themselves, above all a key.
-  const env = { ...cfg.mcpServers["nano-banana"]?.env, ...serverEntry.env };
-  cfg.mcpServers["nano-banana"] = { ...serverEntry, ...(Object.keys(env).length || serverEntry.env ? { env } : {}) };
-  console.log(`→ Registering nano-banana MCP in ${filePath}${dryRun ? " (dry-run)" : ""}`);
+  const env = { ...cfg.mcpServers[name]?.env, ...serverEntry.env };
+  cfg.mcpServers[name] = { ...serverEntry, ...(Object.keys(env).length || serverEntry.env ? { env } : {}) };
+  console.log(`→ Registering ${name} MCP in ${filePath}${dryRun ? " (dry-run)" : ""}`);
   if (!dryRun) {
     fs.mkdirSync(path.dirname(filePath), { recursive: true });
     fs.writeFileSync(filePath, JSON.stringify(cfg, null, 2) + "\n");
@@ -109,25 +110,31 @@ function wireMcp(agents, opts) {
     ? { command: nodeCmd, args: [entry], env: { CREATIVE_STUDIO_KEYS: keysFile } }
     : { command: nodeCmd, args: [entry] };
 
+  const add = (file, one) => {
+    upsertJsonMcp(file, one, opts.dryRun);
+    // Print Studio reads the printer's details from its own private file, so nothing about the printer goes in here.
+    if (opts.withPrint) upsertJsonMcp(file, { command: one.command, args: [path.join(REPO, "skills", "print-studio", "scripts", "printer-server.mjs")] }, opts.dryRun, "printer");
+  };
+
   if (opts.scope === "project") {
     if (agents.includes("claude") || agents.includes("ide")) {
-      upsertJsonMcp(path.join(opts.target, ".mcp.json"), stdioEntry, opts.dryRun);
+      add(path.join(opts.target, ".mcp.json"), stdioEntry);
     }
     if (agents.includes("antigravity")) {
-      upsertJsonMcp(path.join(home, ".gemini", "config", "mcp_config.json"), stdioEntry, opts.dryRun);
+      add(path.join(home, ".gemini", "config", "mcp_config.json"), stdioEntry);
     }
     if (agents.includes("gemini")) {
-      upsertJsonMcp(path.join(opts.target, ".gemini", "settings.json"), stdioEntry, opts.dryRun);
+      add(path.join(opts.target, ".gemini", "settings.json"), stdioEntry);
     }
   } else {
     if (agents.includes("claude")) {
-      upsertJsonMcp(path.join(home, ".claude.json"), { type: "stdio", command: "node", args: [entry], env: {} }, opts.dryRun);
+      add(path.join(home, ".claude.json"), { type: "stdio", command: "node", args: [entry], env: {} });
     }
     if (agents.includes("antigravity")) {
-      upsertJsonMcp(path.join(home, ".gemini", "config", "mcp_config.json"), stdioEntry, opts.dryRun);
+      add(path.join(home, ".gemini", "config", "mcp_config.json"), stdioEntry);
     }
     if (agents.includes("gemini")) {
-      upsertJsonMcp(path.join(home, ".gemini", "settings.json"), stdioEntry, opts.dryRun);
+      add(path.join(home, ".gemini", "settings.json"), stdioEntry);
     }
   }
 }
@@ -147,6 +154,7 @@ function main() {
       "  --target <dir>     Project directory when --scope project (default: cwd)",
       "  --with-mcp         Connect the image, voice, music and video tools",
       "  --with-pitch       Also add Pitch Studio, for agencies that sell websites",
+      "  --with-print       Also add Print Studio, for 3D printing",
       "  --dry-run          Print what would be written without modifying disk",
     ].join("\n"));
     return;
@@ -156,7 +164,7 @@ function main() {
   for (const f of ["SKILL.md", "scripts/doctor.mjs", "mcp/server.mjs"]) if (!fs.existsSync(path.join(REPO, "skills/creative-studio", f))) throw new Error(`This copy is incomplete: skills/creative-studio/${f} is missing. Download it again.`);
 
   for (const { agent, dir } of skillDestDirs(agents, opts)) {
-    for (const name of [...SKILL_NAMES, ...(opts.withPitch ? ["pitch-studio"] : [])]) {
+    for (const name of [...SKILL_NAMES, ...(opts.withPitch ? ["pitch-studio"] : []), ...(opts.withPrint ? ["print-studio"] : [])]) {
       const src = path.join(REPO, "skills", name);
       const dst = path.join(dir, name);
       if (path.resolve(src) === path.resolve(dst)) continue;

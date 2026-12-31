@@ -18,7 +18,7 @@ import { noteAiFile } from "../skills/creative-studio/scripts/lib/ai-use.mjs";
 import { readTag, WHOLLY_AI, withTag } from "../skills/creative-studio/scripts/lib/image-tags.mjs";
 
 const INTENT_NAMES = Object.keys(INTENTS);
-const VERSION = "3.1.0";
+const VERSION = "3.2.0";
 const SIZE_ENUM = z.enum(["512", "1K", "2K", "4K", "8K"]);
 const THINKING = z
   .enum(["minimal", "medium", "high"])
