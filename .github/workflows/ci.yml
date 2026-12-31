@@ -95,6 +95,24 @@ jobs:
       - name: Demo site checks
         run: node skills/pitch-studio/tests/test-demo.mjs
 
+  parts:
+    name: 3D parts (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Install uv
+        run: pipx install uv
+      - name: Build the example parts with build123d and Blender, and check them
+        run: node skills/print-studio/tests/test-build.mjs
+
   editor:
     name: Studio editor
     runs-on: ubuntu-latest
