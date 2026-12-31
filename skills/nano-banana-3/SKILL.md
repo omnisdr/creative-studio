@@ -3,7 +3,7 @@ name: nano-banana-3
 description: Generate, edit, mask, cut out, upscale, decompose, vectorize (layered SVG) and analyze images with Google's Nano Banana 3 (gemini-nano-banana-3) through the local nano-banana MCP server. Use for product shots, UI assets, transparent PNGs, stickers/icons, hard-mask region edits, photo restoration, editable SVG posters/diagrams, 2K–8K upscales, layer splits, depth/normal/segmentation maps, and storyboards — and when a Nano Banana result came back wrong (fringed edges, drifted pixels, garbled text, 400/429 errors).
 argument-hint: 'generate product hero | transparent cutout | hard-mask edit | upscale 4K | decompose layers | editable SVG'
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
   verified: "2026-12-09 — every route marked ✅ was run live against gemini-nano-banana-3 and checked numerically"
 ---
 

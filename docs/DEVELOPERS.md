@@ -76,6 +76,7 @@ skills/creative-studio/        the router, ten workflows, scripts, templates, te
 skills/nano-banana-3/          using the picture tools directly
 skills/nano-banana-diagrams/   diagrams of real code
 skills/pitch-studio/           the agency add-on
+skills/print-studio/           the 3D printing add-on: part builder, checker, 3D workbench, printer gate
 nano-banana-mcp/               source of the server; `npm run build` packs it
 studio-editor/                 a local video editor you and the assistant share
 hooks/                         the spending guard for Claude Code

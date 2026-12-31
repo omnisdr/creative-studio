@@ -3,7 +3,7 @@
 //
 //   node tests/validate-skill.mjs            structure, links, intake rules, MCP names, script unit tests,
 //                                            herk cut pipeline on a synthetic transcript, bridge CLI; then the
-//                                            other test files next to it and the Pitch Studio add-on's own tests
+//                                            other test files next to it and the add-ons' own tests
 //   node tests/validate-skill.mjs --render   also renders with Chrome (ad-compose) and ffmpeg (cut video) — still $0
 //   node tests/validate-skill.mjs --only     this file alone
 //
@@ -740,11 +740,10 @@ if (RENDER) {
   });
 }
 
-// The rest of the suite: every other test file here, then the add-on (when it is installed next door).
+// The rest of the suite: every other test file here, then the add-ons (when they are installed next door).
 if (!process.argv.includes("--only")) {
   const more = fs.readdirSync(path.join(SKILL, "tests")).filter((f) => /^test-.*\.mjs$/.test(f)).sort().map((f) => path.join(SKILL, "tests", f));
-  const addon = path.join(SKILL, "../pitch-studio/tests/validate.mjs");
-  if (fs.existsSync(addon)) more.push(addon);
+  for (const a of ["pitch-studio", "print-studio"]) { const addon = path.join(SKILL, `../${a}/tests/validate.mjs`); if (fs.existsSync(addon)) more.push(addon); }
   for (const f of more) await t(`${path.relative(path.join(SKILL, ".."), f)} passes`, () => {
     console.log(`\n> ${path.basename(f)}`);
     const r = spawnSync(process.execPath, [f, ...(RENDER ? ["--render"] : [])], { stdio: "inherit" });

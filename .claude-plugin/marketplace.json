@@ -4,13 +4,13 @@
     "name": "omnisdr",
     "url": "https://github.com/omnisdr"
   },
-  "description": "Creative Studio for business owners, and the optional Pitch Studio add-on for people who sell websites.",
+  "description": "Creative Studio for business owners, with two optional add-ons: Print Studio for 3D printing, and Pitch Studio for people who sell websites.",
   "plugins": [
     {
       "name": "creative-studio",
       "source": "./",
       "description": "Make product photos, ads, videos, websites and brand kits by describing what you want. Shows the price and asks before it spends anything.",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "author": {
         "name": "omnisdr",
         "url": "https://github.com/omnisdr"
@@ -32,7 +32,7 @@
         "./pitch-studio"
       ],
       "description": "Add-on for agencies: build a demo website for a prospect, with a phone receptionist they can call, and the pitch to go with it.",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "author": {
         "name": "omnisdr",
         "url": "https://github.com/omnisdr"
@@ -40,6 +40,51 @@
       "repository": "https://github.com/omnisdr/creative-studio",
       "license": "MIT",
       "category": "sales",
+      "dependencies": [
+        "creative-studio"
+      ]
+    },
+    {
+      "name": "print-studio",
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./print-studio"
+      ],
+      "mcpServers": {
+        "printer": {
+          "command": "node",
+          "args": [
+            "${CLAUDE_PLUGIN_ROOT}/print-studio/scripts/printer-server.mjs"
+          ]
+        }
+      },
+      "hooks": {
+        "PreToolUse": [
+          {
+            "matcher": "Bash|PowerShell|Read|Write|Edit|MultiEdit|NotebookEdit|mcp__.*[Bb][Aa][Mm][Bb][Uu].*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "node",
+                "args": [
+                  "${CLAUDE_PLUGIN_ROOT}/print-studio/hooks/print-guard.mjs"
+                ],
+                "timeout": 15
+              }
+            ]
+          }
+        ]
+      },
+      "description": "Add-on for 3D printing: describe a part, turn it and change it in a live 3D view, check it for your printer, then print it on a Bambu Lab A1 after your yes.",
+      "version": "3.2.0",
+      "author": {
+        "name": "omnisdr",
+        "url": "https://github.com/omnisdr"
+      },
+      "repository": "https://github.com/omnisdr/creative-studio",
+      "license": "MIT",
+      "category": "design",
       "dependencies": [
         "creative-studio"
       ]

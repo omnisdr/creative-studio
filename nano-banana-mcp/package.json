@@ -1,6 +1,6 @@
 {
   "name": "nano-banana-mcp",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Creative Studio's image, voice, music, video and transcript tools as a local MCP server, with a price check and an approval before anything is spent",
   "type": "module",
   "main": "index.js",

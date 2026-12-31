@@ -18,5 +18,5 @@ Everything here is done by a person. None of it is automated.
 Secret scanning + push protection, Dependabot alerts, private vulnerability reporting (SECURITY.md points at it), branch protection on `main` requiring the CI matrix, squash-merge only.
 
 ## Cut the release
-1. Set the same version in `gemini-extension.json`, `.claude-plugin/plugin.json`, both entries in `.claude-plugin/marketplace.json`, `.antigravity-plugin/plugin.json`, `nano-banana-mcp/package.json` and the four `SKILL.md` files. Run `npm run build` in `nano-banana-mcp`. Date the `CHANGELOG.md` entry.
+1. Set the same version in `gemini-extension.json`, `.claude-plugin/plugin.json`, all three entries in `.claude-plugin/marketplace.json`, `.antigravity-plugin/plugin.json`, `nano-banana-mcp/package.json` and the five `SKILL.md` files. Run `npm run build` in `nano-banana-mcp`. Date the `CHANGELOG.md` entry.
 2. `git tag vX.Y.Z && git push --tags`, then create the GitHub release from the changelog section.
