@@ -15,9 +15,9 @@
     "test:e2e": "node qa/smoke.mjs && node qa/export-sound.mjs"
   },
   "dependencies": {
-    "@hyperframes/player": "0.10.72",
-    "@hyperframes/producer": "0.10.72",
-    "@hyperframes/sdk": "0.10.72",
+    "@hyperframes/player": "0.10.82",
+    "@hyperframes/producer": "0.10.82",
+    "@hyperframes/sdk": "0.10.82",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "gsap": "^3.15.1",
     "linkedom": "^0.18.15",
